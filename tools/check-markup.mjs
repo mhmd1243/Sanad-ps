@@ -1,0 +1,17 @@
+import {readFile} from 'node:fs/promises';
+const root=new URL('../public/',import.meta.url);
+const html=await readFile(new URL('index.html',root),'utf8');
+const js=await readFile(new URL('app.mjs',root),'utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+if(ids.length!==new Set(ids).size)throw Error('Duplicate IDs in page');
+const missing=[...js.matchAll(/\$\(['"]#([\w-]+)['"]\)/g)].map(m=>m[1]).filter(id=>!ids.includes(id));
+if(missing.length)throw Error(`Missing UI targets: ${[...new Set(missing)].join(', ')}`);
+if(html.includes('ما الذي يشغلك'))throw Error('Outdated introductory content');
+if(!html.includes('معلومات الحالة'))throw Error('Case information label missing');
+const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+const csp=config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value;
+const meta=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+const decoded=meta?.[1].replace(/&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+const expected=csp.split(';').map(p=>p.trim()).filter(p=>!p.startsWith('frame-ancestors')).join('; ');
+if(decoded!==expected)throw Error('HTML fallback policy differs from deployment CSP');
+console.log(`Markup verified: ${ids.length} unique targets, all fixed script selectors resolve.`);

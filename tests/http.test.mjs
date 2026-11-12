@@ -1,0 +1,24 @@
+import test from 'node:test';import assert from 'node:assert/strict';import http from 'node:http';
+import {createStaticServer} from '../tools/serve.mjs';
+let server,base;
+test.before(async()=>{server=createStaticServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));base=`http://127.0.0.1:${server.address().port}`;});
+test.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
+test('real HTTP serves HTML and applies the same protections declared for Vercel',async()=>{const r=await fetch(base);assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/text\/html/);assert.equal(r.headers.get('x-content-type-options'),'nosniff');assert.equal(r.headers.get('x-frame-options'),'DENY');assert.equal(r.headers.get('referrer-policy'),'no-referrer');assert.equal(r.headers.get('cache-control'),'no-store');const csp=r.headers.get('content-security-policy');assert.match(csp,/form-action 'none'/);assert.match(csp,/frame-ancestors 'none'/);assert.ok(!csp.includes('unsafe-inline')&&!csp.includes('unsafe-eval'));});
+test('POST cannot submit or reflect a private description',async()=>{const privateText='synthetic-private-case-123';const r=await fetch(base,{method:'POST',body:privateText});assert.equal(r.status,405);assert.equal(r.headers.get('allow'),'GET, HEAD');assert.ok(!(await r.text()).includes(privateText));});
+test('HEAD is supported without a response body',async()=>{const r=await fetch(base,{method:'HEAD'});assert.equal(r.status,200);assert.equal(await r.text(),'');});
+test('configuration, scripts outside public, dotfiles and encoded traversal are not exposed',async()=>{for(const p of ['/package.json','/vercel.json','/tools/serve.mjs','/.env','/%2e%2e%2fpackage.json','/%5c..%5cpackage.json','/C%3a/Windows/win.ini','/%00file']){const r=await fetch(base+p);assert.ok([400,403,404].includes(r.status),`${p}: ${r.status}`);assert.ok(!(await r.text()).includes('sanad-palestine'));}});
+test('malformed URL encoding is rejected',async()=>{assert.equal((await fetch(base+'/%E0%A4%A')).status,400);});
+test('Host validation prevents arbitrary remote-domain binding',async()=>{const code=await new Promise((resolve,reject)=>{http.get(base,{headers:{Host:'evil.example'}},response=>{response.resume();response.on('end',()=>resolve(response.statusCode));}).on('error',reject);});assert.equal(code,403);});
+test('fonts have an explicit MIME type and source data is public legal text only',async()=>{const font=await fetch(base+'/fonts/plex-arabic-400.woff2');assert.equal(font.status,200);assert.equal(font.headers.get('content-type'),'font/woff2');const data=await fetch(base+'/data/articles.json');assert.equal(data.status,200);assert.equal((await data.json()).articles.length,2095);});
+test('security headers remain on error responses',async()=>{const r=await fetch(base+'/not-found');assert.equal(r.status,404);assert.equal(r.headers.get('x-frame-options'),'DENY');assert.equal(r.headers.get('referrer-policy'),'no-referrer');});
+test('ngrok hosts are accepted only in tunnel mode, and look-alike hosts never',async()=>{
+ const {hostMatcher,NGROK_HOSTS}=await import('../tools/serve.mjs');
+ const plain=hostMatcher(),tunnel=hostMatcher(NGROK_HOSTS);
+ assert.equal(plain('abc.ngrok-free.app'),false);assert.equal(tunnel('abc.ngrok-free.app'),true);assert.equal(tunnel('abc.ngrok-free.dev'),true);
+ for(const h of ['ngrok-free.app','evilngrok-free.app','abc.ngrok-free.app.evil.example','evil.example'])assert.equal(tunnel(h),false,h);
+ const s=createStaticServer({hosts:NGROK_HOSTS});await new Promise(r=>s.listen(0,'127.0.0.1',r));const port=s.address().port;
+ const get=(host,p='/')=>new Promise((resolve,reject)=>{http.get({host:'127.0.0.1',port,path:p,headers:{Host:host}},res=>{let b='';res.on('data',c=>b+=c);res.on('end',()=>resolve({status:res.statusCode,body:b}));}).on('error',reject);});
+ assert.equal((await get('abc.ngrok-free.app')).status,200);assert.equal((await get('evil.example')).status,403);
+ assert.equal(JSON.parse((await get('abc.ngrok-free.app','/api/config')).body).version,2);
+ s.closeAllConnections();await new Promise(r=>s.close(r));
+});

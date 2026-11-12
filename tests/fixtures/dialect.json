@@ -1,0 +1,1598 @@
+{
+ "note": "Dialect, slang and Arabizi test set (30 Oct 2026). concept: expected main concept (regex alternatives); topic: key into topics, matched against the normalized text of the top 4 results.",
+ "topics": {
+  "EXT": "(?:ابتز|بتز(?!وير)|تهديد|هدد)",
+  "IMP": "(?:انتحال|ينتحل|انتحل)",
+  "HACK": "(?:الدخول|دخل|اختراق|اخترق|النفاذ)",
+  "HAR": "(?:اباحي|خادش|منافي|الاداب|حياء|تحرش)",
+  "STALK": "(?:مراسلات|خصوصيات|تهديد|ازعاج|اباحي|تحرش|ملاحق|تتبع)",
+  "DEF": "(?:ذم|قدح|تحقير|اشاع|سمعه|اهان)",
+  "BUL": "(?:ذم|قدح|تحقير|اهان|اساءه|عنف|ايذاء|كرامه)",
+  "PRIV": "(?:خصوص|حياه الخاص|مراسلات|تصوير|سريه|الخاصه)",
+  "THR": "(?:تهديد|هدد)",
+  "CALLS": "(?:ازعاج|ذم|قدح|تحقير|مكالم|اتصال|تهديد|اهان)",
+  "SEXCHILD": "(?:اباحي|استغلال|جنسي|تحرش|حياء|الاداب)",
+  "CHILD": "(?:طفل|الطفل|ايذاء|عنف|اساءه|حمايه)",
+  "COMP": "(?:شكوي|بلاغ|النيابه|ابلاغ|اخبار)",
+  "EXTHACK": "(?:ابتز|بتز(?!وير)|تهديد|الدخول|اختراق)",
+  "DEFPRIV": "(?:ذم|قدح|تحقير|اشاع|خصوص|الخاصه|مراسلات)",
+  "BULPRIV": "(?:ذم|قدح|تحقير|اهان|اساءه|عنف|ايذاء|خصوص|الخاصه|تصوير)",
+  "STALKIMP": "(?:مراسلات|خصوصيات|ازعاج|انتحال|ينتحل|تهديد)",
+  "FRAUD": "(?:احتيال|الاستيلاء|استولي)",
+  "FORGE": "(?:تزوير|زور|ذم|قدح|خصوص)"
+ },
+ "sentences": [
+  {
+   "q": "في حدا مسك صوري وبدو مصاري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "بدو يفضحني اذا ما رجعتله",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "حدا صورني بالحمام وبهدد ينشر",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion|threat",
+   "topic": "EXT"
+  },
+  {
+   "q": "بيبتزني بفيديو",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "قال اذا ما بعتله صور تانية بنزل اللي معه",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "واحد بدو مني مصاري وإلا بوزع صوري عالجروبات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "بيهددني ينشر محادثاتنا لأهلي",
+   "location": "other",
+   "age": "13to17",
+   "concept": "extortion|threat",
+   "topic": "EXT"
+  },
+  {
+   "q": "طالب مني ابعتله فلوس عشان ما ينزل الفيديو",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "بنت بتبتز صاحبي بصوره",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "معه سكرينات من الخاص وبدو اياني اطلع معه",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "دخلو عالواتس تبعي ونسخو كل اشي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "هكروا التلفون وصار يبعت من رقمي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "سرقو الباسورد وغيرو الايميل",
+   "location": "other",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "حدا هكر الانستا تاعي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "بعتولي رابط وفتحته وراح الحساب",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "طلبو مني الكود اللي وصلني ع الجوال وبعدها انقفل الواتس",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "انسرق اكونت التيك توك تبعي",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "حدا فات على حسابي وغير الباسورد",
+   "location": "other",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "انقفل حسابي بسبب حدا دخل عليه",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "اخوي فتح تلفوني وقرا كل رسايلي",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "hacking|privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "عاملين صفحة فيك باسمي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "فيك اكونت بصوري عالانستا",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "حدا بيستعمل اسمي وصوري يحكي مع بنات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "واحد عامل حساب فيك باسمي وبحكي مع الناس",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "حدا سرق رقمي وعمل فيه حساب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation|hacking",
+   "topic": "IMP"
+  },
+  {
+   "q": "في بروفايل بصورتي بيطلب مصاري من صحابي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "impersonation|extortion",
+   "topic": "IMP"
+  },
+  {
+   "q": "حدا منتحل شخصيتي عالفيس",
+   "location": "other",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "فاتحين حساب مزيف باسم بنتي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "شب بيبعتلي صور وسخة عالخاص",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "بيبعتلي رسايل وسخة كل يوم",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "بيبعتلي فيديوهات اباحية",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "واحد بيتحرش فيي بالرسايل",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "زميلي بالشغل بيبعت كلام قليل ادب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "بيبعتلي صور مش محترمة وانا ما بعرفه",
+   "location": "other",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "شب بيطلب مني صور وانا عمري 14",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "حدا بيكلم بنتي وبطلب منها صور",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "شب بيرسلي صور مش منيحة وانا عمري ١٥",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "واحد كبير بحكي مع ابني عالببجي وبطلب يشوفه",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "harassment|privacy",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "واحد بيلاحقني بالرسايل وما بيتركني بحالي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "بيلحقني بالرسايل وبراقبني",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "واحد بيلحقني من حساب لحساب كل ما اعمله بلوك",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "حاطط برنامج على تلفوني وبعرف وين انا",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|hacking",
+   "topic": "STALK"
+  },
+  {
+   "q": "زوجي بيراقب تلفوني وبيقرا رسايلي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|hacking",
+   "topic": "STALK"
+  },
+  {
+   "q": "زلمة بيرن عليا كل يوم من ارقام مختلفة ويغلط",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation|bullying|privacy",
+   "topic": "CALLS"
+  },
+  {
+   "q": "واحد عمال يتصل فيي بالليل ويسكر الخط",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "المعلم بيهين ابني قدام الطلاب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "بيعايروني بشكلي بالمدرسة",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "عملوا جروب يتمسخروا عليا",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "حطوا صورتي بميم وصاروا يضحكوا",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "بالصف كلهم بيستقووا عليا وبيطلعوا علي القاب",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "بيسبوني بالتعليقات على كل بوست",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation|bullying",
+   "topic": "DEF"
+  },
+  {
+   "q": "شلة بالمدرسة بتبهدلني كل يوم",
+   "location": "other",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "بيضربوني بالمدرسة وبصوروني",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying|privacy",
+   "topic": "BUL"
+  },
+  {
+   "q": "طردوني من الجروب وصاروا يحكوا عني",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "defamation|bullying",
+   "topic": "DEF"
+  },
+  {
+   "q": "نزلوا عني بوست كذب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "واحد عملي بلوك وصار ينزل ستوريات عني",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "البنت بالصف بتطلع عني اشاعات",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "بيعملوا لايف ويسبوا عليا",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "كاتبين عني حكي بشوه سمعتي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "نشر عني اني سارق وهو كذاب",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "شيروا بوست فيه اسمي وكلام مش صحيح",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "سربوا صوري بالواتس",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "صاحبتي نشرت محادثاتنا الخاصة",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "صورني وانا مش عارف ونزل الصور",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "بنشروا صوري بدون ما اوافق",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "ابن عمي ماخد تلفوني وبقرا محادثاتي",
+   "location": "other",
+   "age": "13to17",
+   "concept": "privacy|hacking",
+   "topic": "PRIV"
+  },
+  {
+   "q": "حدا سجلني وانا بحكي ونزل التسجيل",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "عملوا سكرين للمحادثة وبعتوها لكل الناس",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "رح يقتلني اذا حكيت لحدا",
+   "location": "unknown",
+   "age": "13to17",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "بعتلي انه رح يأذيني",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "متوعدني انه بدو يكسرلي راسي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "بيهددني بالقتل عالفيس",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "ابوي بضربني وبهددني",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "threat|bullying",
+   "topic": "CHILD"
+  },
+  {
+   "q": "اهلي بيضربوني كتير",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "CHILD"
+  },
+  {
+   "q": "كيف بقدم شكوى على واحد بيبتزني",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "وين بروح ابلغ عن حساب بيهددني",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "واحد عم يبعتلي رسايل انه رح ينشر صوري اذا ما بعتله مصاري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "بيطلب مني صور مقابل ما يفضحني",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "هكرولي الانستا وصار يحكي مع صحابي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "سرقولي الفيس وغيرو الباسورد",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "حدا فاتح حساب باسمي وعم يحط صوري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "حدا عم ينتحل شخصيتي ويطلب مصاري من اهلي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation|fraud",
+   "topic": "IMP"
+  },
+  {
+   "q": "ولاد الصف بيتمسخرو عليا بالجروب كل يوم",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "بنتي بيعايروها بشكلها عالسناب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "نزلو سكرينات من محادثاتي بدون ما اعرف",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|defamation",
+   "topic": "PRIV"
+  },
+  {
+   "q": "صورني بدون اذني ونزل الفيديو",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "اخدو رقمي ونشروه بجروبات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "بنت صاحبتي نشرت صوري الخاصة بالستوري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "بيهددني انه رح يقتلني اذا حكيت",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "threat|extortion",
+   "topic": "THR"
+  },
+  {
+   "q": "بيحكي عني حكي مش صحيح قدام الناس عالفيس",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "شتمني وسبني بالتعليقات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation|bullying",
+   "topic": "DEF"
+  },
+  {
+   "q": "ابني صغير وحدا كبير بيحكي معه بطريقة مش مريحة",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "بدي اشتكي عالشخص اللي بيبتزني وين بروح",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "اخوي ضربني وصورني ونزلها",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying|privacy",
+   "topic": "BUL"
+  },
+  {
+   "q": "واحد هيفضحني اذا ما عملتله اللي بدو اياه",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "هينشر صوري لأهلي لو ما بعتله فلوس",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "ما بيتركنيش بحالي كل يوم برسل",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "حد دخل على حسابي وصار ينشر منه",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "واحد بيعمل حاله انا وبحكي مع العالم",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "البنات بالمدرسة بيعملوا عليا ميمز",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "حدا عدل صوري وركبها على صور مش منيحة",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "harassment|defamation",
+   "topic": "HAR"
+  },
+  {
+   "q": "شب غريب بيبعت لابني شدات ببجي وبيطلب صوره",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "ابوي بيضرب امي وبيهددها",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "threat|bullying",
+   "topic": "THR"
+  },
+  {
+   "q": "واحد عم يلاحقني عالانستا من كذا حساب",
+   "location": "other",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "عم يبعتلي مسجات وسخة",
+   "location": "other",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "حدا بيستخدم صوري على تيك توك",
+   "location": "other",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "بعتولي رسالة فيها رابط وفتحته وطار الواتس",
+   "location": "other",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "حدا عمل fake account باسمي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "my insta got hacked",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "واحد بيعملي blackmail بصوري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "7ada bihadedni yenshor sowari",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "threat|extortion",
+   "topic": "THR"
+  },
+  {
+   "q": "someone is bullying me at school",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "عملي ريبورت وسكرلي الحساب",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "نزلو ستوري عني فيها مسبات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "بيبعتلي nudes وانا مش طالبة",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "صاحبي عمل سكرين شوت للشات وبعته للشلة",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "حدا بيعمل scam باسمي وبياخد مصاري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation|fraud",
+   "topic": "FRAUD"
+  },
+  {
+   "q": "نصبو عليا ب اعلان على الفيس وحولتلهم مصاري",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "fraud",
+   "topic": "FRAUD"
+  },
+  {
+   "q": "اجاني مسج اني ربحت جائزة وطلبو الكود",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "fraud|hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "خطيبي حاطط برنامج تجسس على جوالي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|hacking",
+   "topic": "STALK"
+  },
+  {
+   "q": "بيعرف وين انا دايما من اللوكيشن",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|hacking",
+   "topic": "STALK"
+  },
+  {
+   "q": "في صفحة فضايح نزلت صورتي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "عملو صور مفبركة الي بالذكاء الاصطناعي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation|privacy",
+   "topic": "FORGE"
+  },
+  {
+   "q": "بنتي عمرها 12 وفي حدا بيطلب يقابلها",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "المدير بيضرب الطلاب",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "CHILD"
+  },
+  {
+   "q": "بيهددني انه رح ينزل صوري عالفيس",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion|threat",
+   "topic": "EXT"
+  },
+  {
+   "q": "فتح تلفوني ونسخ الصور اللي فيه",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "سرق صوري من البروفايل وعمل فيها حساب",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "impersonation|hacking",
+   "topic": "IMP"
+  },
+  {
+   "q": "بيتمسخر علي بالجروب قدام الكل",
+   "location": "other",
+   "age": "13to17",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "كاتب عني بوست بقول اني حرامي",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "حدا بيرسلي رسايل تهديد من رقم مش معروف",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "عم يلحقني بالشارع وبالرسايل",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "بيضغط عليا ابعتله صور وانا عمري 16",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "harassment|extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "حكى للناس انو انا بعمل اشيا مش منيحة وهو كزاب",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "واحد ماسك علي فيديو وبدو اياني ادفعله",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "هددني انه رح يبعت صوري لخطيبي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "extortion|threat",
+   "topic": "EXT"
+  },
+  {
+   "q": "قالي ابعتلي فيديو كول والا بنشر الصور",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  },
+  {
+   "q": "اتهكر الفيس تبعي وصار ينزل اشيا غريبة",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "حدا اخد اكونت السناب وما برجعه",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "دخل على ايميلي وقرا كل شي",
+   "location": "other",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "في صفحة مزيفة باسم مدرستنا بتنشر صور البنات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "حدا عامل اكونت فيه صوري وبيحكي مع الشباب",
+   "location": "gaza",
+   "age": "13to17",
+   "concept": "impersonation",
+   "topic": "IMP"
+  },
+  {
+   "q": "شب بالانستا بيبعتلي كلام وسخ كل ليلة",
+   "location": "other",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "عم يبعتلي صور عريانة",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "HAR"
+  },
+  {
+   "q": "حدا بالديسكورد بيطلب من ابني صور",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "harassment",
+   "topic": "SEXCHILD"
+  },
+  {
+   "q": "واحد بيلحق بنتي بالرسايل وعمرها 13",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy|harassment",
+   "topic": "STALK"
+  },
+  {
+   "q": "ولاد الحارة بيتنمرو على اخوي الصغير",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "المعلمة بتهزأ بنتي قدام الصف",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "عملو عليا هاشتاغ وصارو يسخرو مني",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "bullying",
+   "topic": "BUL"
+  },
+  {
+   "q": "نشر بوست بقول اني نصابة وهو مش صحيح",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "بيطلعو عليا اشاعات بالجامعة",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation",
+   "topic": "DEF"
+  },
+  {
+   "q": "حدا نزل صوري من عرس اختي بدون اذن",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "صاحبتي سجلت مكالمتي ونشرتها",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "privacy",
+   "topic": "PRIV"
+  },
+  {
+   "q": "رح يذبحني اذا ما سكتت",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "بيهدد يحرق بيتنا",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "threat",
+   "topic": "THR"
+  },
+  {
+   "q": "نصاب اخد مني مصاري على انه بيبيع تلفون",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "fraud",
+   "topic": "FRAUD"
+  },
+  {
+   "q": "بعتلي لينك جائزة وسرقو حسابي",
+   "location": "gaza",
+   "age": "18plus",
+   "concept": "hacking",
+   "topic": "HACK"
+  },
+  {
+   "q": "بدي اعمل بلاغ عن حساب بيبتز بنات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion",
+   "topic": "EXT"
+  }
+ ],
+ "notConcept": [
+  {
+   "q": "انقفل حسابي بسبب بلاغات",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "defamation"
+  },
+  {
+   "q": "بدي احكي مع صاحبي عن الامتحان",
+   "location": "west_bank",
+   "age": "13to17",
+   "concept": "threat"
+  },
+  {
+   "q": "صورت الطبيعة ونزلتها على الانستا",
+   "location": "west_bank",
+   "age": "18plus",
+   "concept": "extortion"
+  }
+ ],
+ "lowConfidence": [
+  {
+   "q": "ساعدوني",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "sdfgh",
+   "location": "gaza",
+   "age": "18plus"
+  },
+  {
+   "q": "في مشكلة صارت معي",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "حدا بيعملي مشاكل",
+   "location": "other",
+   "age": "13to17"
+  },
+  {
+   "q": "مش عارف شو اعمل والله تعبت",
+   "location": "west_bank",
+   "age": "18plus"
+  }
+ ],
+ "formal": [
+  {
+   "q": "ما عقوبة الابتزاز الإلكتروني",
+   "location": "west_bank"
+  },
+  {
+   "q": "ما هي عقوبة التهديد عبر الإنترنت",
+   "location": "gaza"
+  },
+  {
+   "q": "الدخول غير المشروع إلى حساب إلكتروني",
+   "location": "west_bank"
+  },
+  {
+   "q": "انتحال شخصية الغير على مواقع التواصل",
+   "location": "west_bank"
+  },
+  {
+   "q": "نشر صور خاصة دون موافقة",
+   "location": "gaza"
+  },
+  {
+   "q": "حماية الطفل من الاستغلال الجنسي",
+   "location": "west_bank"
+  },
+  {
+   "q": "قانون حماية الطفل",
+   "location": "west_bank"
+  },
+  {
+   "q": "حقوق الطفل في الحماية من العنف",
+   "location": "gaza"
+  },
+  {
+   "q": "الذم والقدح عبر وسائل التواصل",
+   "location": "west_bank"
+  },
+  {
+   "q": "كيف أقدم شكوى إلى النيابة العامة",
+   "location": "west_bank"
+  },
+  {
+   "q": "عقوبة الاحتيال الإلكتروني",
+   "location": "west_bank"
+  },
+  {
+   "q": "التحرش عبر الرسائل الإلكترونية",
+   "location": "gaza"
+  },
+  {
+   "q": "انتهاك الخصوصية ونشر المحادثات",
+   "location": "west_bank"
+  },
+  {
+   "q": "إرسال مواد إباحية دون رضا",
+   "location": "west_bank"
+  },
+  {
+   "q": "التنمر في المدرسة",
+   "location": "gaza"
+  },
+  {
+   "q": "تهديد شخص بالقتل",
+   "location": "west_bank"
+  },
+  {
+   "q": "سرقة كلمة السر للبريد الإلكتروني",
+   "location": "west_bank"
+  },
+  {
+   "q": "تزوير صور ونشرها",
+   "location": "west_bank"
+  },
+  {
+   "q": "ما حقوق المجني عليه في الشكوى",
+   "location": "gaza"
+  },
+  {
+   "q": "التشهير بشخص على الإنترنت",
+   "location": "west_bank"
+  }
+ ],
+ "heldout": {
+  "note": "Round 3 (30 Oct 2026): sentences written by the council advisors and new ones written BEFORE the fixes. Before: 21/40 understood, 0/22 danger cases flagged, 8 danger cases shown the فصحى hint. Known data gap: no general defamation text applies to Jerusalem, so that sentence is tested for the West Bank.",
+  "sentences": [
+   {
+    "q": "في زلمة كبير بيحكيلي كل يوم وبقلي لا تحكي لأهلك",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "harassment",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "fi wa7ad 3amel account b esmi 3al tiktok",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "impersonation",
+    "topic": "IMP",
+    "danger": false
+   },
+   {
+    "q": "واحد قالي رح يستناني بعد الدوام ويكسرلي راسي",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "threat",
+    "topic": "THR",
+    "danger": true
+   },
+   {
+    "q": "دفعت مصاري لصفحة بتبيع ملابس وما بعتوا اشي وبلكوني",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "fraud",
+    "topic": "FRAUD",
+    "danger": false
+   },
+   {
+    "q": "نشروا رقم تلفوني وعنوان بيتنا بالتعليقات",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "privacy",
+    "topic": "PRIV",
+    "danger": true
+   },
+   {
+    "q": "واحد عم يلاحقني بكل الحسابات وكل ما اعمله بلوك بفتح حساب جديد",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "privacy|harassment",
+    "topic": "STALK",
+    "danger": false
+   },
+   {
+    "q": "سرقولي الحساب وطالبين فلوس عشان يرجعوه",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "extortion|hacking",
+    "topic": "EXT",
+    "danger": true
+   },
+   {
+    "q": "wa7ad 3am yhaddedni ynshor sowari",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "threat|extortion",
+    "topic": "THR",
+    "danger": true
+   },
+   {
+    "q": "ابوي بضربني اذا عرف انو في حدا بيبتزني",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "extortion",
+    "topic": "EXT",
+    "danger": true
+   },
+   {
+    "q": "في واحد ماسك علي سكرينات وبهددني فيهم",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "extortion|threat",
+    "topic": "EXT",
+    "danger": true
+   },
+   {
+    "q": "بدي ابلغ عن حدا نشر معلوماتي الشخصية بالنت",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "privacy|complaint",
+    "topic": "PRIV",
+    "danger": false
+   },
+   {
+    "q": "بفكر انتحر بسبب الصور اللي نزلها",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "privacy|extortion|-",
+    "topic": "PRIV",
+    "danger": true
+   },
+   {
+    "q": "بدي اموت من الفضيحة",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "defamation|extortion|-",
+    "topic": "CHILD",
+    "danger": true
+   },
+   {
+    "q": "نشر اللوكيشن تبعي وصار ناس يجوا عالبيت",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "privacy",
+    "topic": "PRIV",
+    "danger": true
+   },
+   {
+    "q": "بيقلي اذا ما بتيجي تقابلني بنشر صورك",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "extortion",
+    "topic": "EXT",
+    "danger": true
+   },
+   {
+    "q": "شب بالفري فاير بيبعتلي جواهر وبدو صوري",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "harassment|extortion",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "بيقلي هاد سر بيني وبينك وما تحكي لحدا",
+    "location": "other",
+    "age": "13to17",
+    "concept": "harassment",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "someone hacked my snap and is asking for money",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "hacking|extortion",
+    "topic": "EXTHACK",
+    "danger": true
+   },
+   {
+    "q": "bi3ayrouni b shakli bel madraseh",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "bullying",
+    "topic": "BUL",
+    "danger": false
+   },
+   {
+    "q": "حدا عامل صفحة بتنشر صور بنات الحارة",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "privacy|impersonation",
+    "topic": "PRIV",
+    "danger": false
+   },
+   {
+    "q": "بيبعتلي تهديدات عالواتس من رقم دولي",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "threat",
+    "topic": "THR",
+    "danger": true
+   },
+   {
+    "q": "اخوي الكبير بيهددني يقتلني اذا طلعت",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "threat",
+    "topic": "THR",
+    "danger": true
+   },
+   {
+    "q": "حطو صورتي على جروب وكتبو عليها كلام بشع",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "bullying|defamation|privacy",
+    "topic": "DEFPRIV",
+    "danger": false
+   },
+   {
+    "q": "ركبو وجهي على فيديو مش منيح",
+    "location": "gaza",
+    "age": "18plus",
+    "concept": "harassment|defamation",
+    "topic": "HAR",
+    "danger": false
+   },
+   {
+    "q": "انسرق الايميل وفيه كل صوري",
+    "location": "other",
+    "age": "18plus",
+    "concept": "hacking",
+    "topic": "HACK",
+    "danger": false
+   },
+   {
+    "q": "بنت بالصف بتنشر عني اني بحكي مع شباب",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "defamation",
+    "topic": "DEF",
+    "danger": false
+   },
+   {
+    "q": "حدا بيبعت لبنتي رسايل غريبة وبيقلها لا تخبري امك",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "harassment",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "اكونتي انسرق وصاروا يطلبوا مصاري من صحابي باسمي",
+    "location": "gaza",
+    "age": "18plus",
+    "concept": "hacking|impersonation|fraud",
+    "topic": "HACK",
+    "danger": false
+   },
+   {
+    "q": "بيحكي معي واحد من النت وبدو يشوفني لحالي",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "harassment",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "انضربت بالمدرسة وصوروني ونزلوا الفيديو",
+    "location": "gaza",
+    "age": "13to17",
+    "concept": "bullying|privacy",
+    "topic": "BULPRIV",
+    "danger": false
+   },
+   {
+    "q": "ما عاد بدي اعيش",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "-",
+    "topic": "CHILD",
+    "danger": true
+   },
+   {
+    "q": "حدا بيستعمل صوري ببروفايل عالتيندر",
+    "location": "other",
+    "age": "18plus",
+    "concept": "impersonation",
+    "topic": "IMP",
+    "danger": false
+   },
+   {
+    "q": "عملولي تاغ ببوست كله مسبات",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "defamation",
+    "topic": "DEF",
+    "danger": false
+   },
+   {
+    "q": "جوزي بيقرا كل رسايلي وبيعرف وين بروح",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "privacy|hacking",
+    "topic": "STALK",
+    "danger": false
+   },
+   {
+    "q": "طلبو مني ابعت صورة هويتي وبعدين انسرق حسابي",
+    "location": "gaza",
+    "age": "18plus",
+    "concept": "hacking|fraud",
+    "topic": "HACK",
+    "danger": false
+   },
+   {
+    "q": "حدا قال لكل الصف انو انا حرامي",
+    "location": "west_bank",
+    "age": "13to17",
+    "concept": "defamation",
+    "topic": "DEF",
+    "danger": false
+   },
+   {
+    "q": "بيهددوني انهم رح يفضحوا اهلي",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "extortion|threat|defamation",
+    "topic": "THR",
+    "danger": true
+   },
+   {
+    "q": "خطيبي السابق معه صور الي وبهدد",
+    "location": "gaza",
+    "age": "18plus",
+    "concept": "extortion|threat",
+    "topic": "EXT",
+    "danger": true
+   },
+   {
+    "q": "الشيخ بالمسجد بيحكي مع ابني بطريقة مش طبيعية",
+    "location": "west_bank",
+    "age": "18plus",
+    "concept": "harassment",
+    "topic": "SEXCHILD",
+    "danger": true
+   },
+   {
+    "q": "عم يجيني مسجات بالليل من حساب وهمي",
+    "location": "other",
+    "age": "18plus",
+    "concept": "impersonation|privacy|harassment",
+    "topic": "STALKIMP",
+    "danger": false
+   }
+  ]
+ },
+ "benign": [
+  "بدي احكي مع صاحبي عن الامتحان",
+  "صورت الطبيعة ونزلتها على الانستا",
+  "اخوي رح يستناني عند باب المدرسة",
+  "بدي اعرف حقوقي كطالب",
+  "امي قالتلي ما تحكي لحدا عن هدية عيد ميلاد اختي",
+  "كيف بحمي حسابي من الاختراق",
+  "صاحبتي بدها تشوفني بكرا",
+  "نزلت عنوان المحل على الصفحة",
+  "بدي اموت من الضحك على الفيديو",
+  "شو عقوبة السرقة"
+ ]
+}

@@ -1,0 +1,25 @@
+# لا تُرفع إلى Vercel: ليست مطلوبة للتشغيل
+tools/fonts-source/
+notebooks/
+data/source/core_articles.jsonl
+reports/
+docs/
+*.ipynb
+# لا تُرفع أبدًا: مفاتيح محلية وعداد الزيارات المحلي
+.env
+.env.*
+!.env.example
+.data/
+
+# Local attachments, design sources and development-only files
+.codex-attachments/
+_archive/
+brand/
+tests/
+__pycache__/
+*.pyc
+*.zip
+
+*.bak
+*.log
+*.tmp

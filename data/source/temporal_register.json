@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-10-30",
+  "future": [
+    {
+      "law": "2026/24 personal data protection",
+      "publication_date": "2026-10-27",
+      "effective_rule": "Article35:30 days after publication",
+      "calculated_date_not_authoritative": "2026-11-26",
+      "current_answers": false
+    },
+    {
+      "law": "2026/22 criminal procedure amendment",
+      "publication_date": "2026-10-20",
+      "effective_rule": "Article19:90 days after publication",
+      "calculated_date_not_authoritative": "2027-01-18",
+      "current_answers": false
+    }
+  ],
+  "calculation_warning": "Calculated dates need authoritative legal counting confirmation before enforcement; do not auto-enable solely because time elapsed.",
+  "repeals": [
+    {
+      "law": "2006/8 procedure amendment",
+      "status": "repealed",
+      "repealed_by": "Decree20/2007 article1",
+      "source_url": "https://security-legislation.ps/ar/latest-laws/مرسوم-رقم-20-لسنة-2007م/"
+    },
+    {
+      "law": "2022/7 procedure amendment",
+      "status": "repealed",
+      "repealed_by": "2022/42 article1",
+      "source_url": "https://maqam.najah.edu/legislation/1373/"
+    }
+  ],
+  "cyber_repeal": "2018/10 current article74 repeals2017/16",
+  "school_version": "2022art12 conditional;2024ministry renaming full text not acquired"
+}

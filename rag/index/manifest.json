@@ -1,0 +1,30 @@
+{
+  "source_csv": "palestine_articles_corpus.csv",
+  "source_csv_sha256": "40c628d6eee794f7bed47041470c5ee4dcaf31b2d777525c6ad9163ef092541c",
+  "articles": 2095,
+  "searchable_articles": 2094,
+  "quarantined": [
+    "ogb-merged-117-article-52"
+  ],
+  "chunks": 2302,
+  "chunks_sha256": "b0377d95388efdf9343acd0592b49d39f83353e916c3096382abbd338743a224",
+  "max_chunk_chars": 900,
+  "overlap_chars": 120,
+  "by_tier": {
+    "core": 1679,
+    "supporting": 311,
+    "supporting_gaza_reported": 105
+  },
+  "by_jurisdiction": {
+    "palestinian_national_text": 810,
+    "west_bank": 478,
+    "gaza_statutory_text": 391,
+    "scope_requires_review": 311,
+    "gaza_reported_unverified": 105
+  },
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "embedding_prefixes": {
+    "passage": "passage: ",
+    "query": "query: "
+  }
+}

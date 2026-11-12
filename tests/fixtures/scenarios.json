@@ -1,0 +1,225 @@
+[
+ {
+  "q": "شخص يهددني بنشر صوري ويبتزني",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-15"
+  ],
+  "top": 1
+ },
+ {
+  "q": "شخص يهددني بنشر صوري إذا لم أدفع له",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-15"
+  ]
+ },
+ {
+  "q": "اخترقوا حسابي على فيسبوك",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "حدا هكر الانستا تبعي",
+  "location": "gaza",
+  "age": "13to17",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "سرقوا كلمة السر تبعت الايميل",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4",
+   "ogb-merged-41-article-26"
+  ]
+ },
+ {
+  "q": "حدا عمل حساب باسمي على فيسبوك",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-22",
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "بنشروا عني اشاعات في جروب المدرسة",
+  "location": "west_bank",
+  "age": "13to17",
+  "forbid": "(?:هتك|اغتصاب|الجمعيات غير المشروعه)",
+  "textMatch": "(?:ذم|قدح|تحقير)"
+ },
+ {
+  "q": "ابني عمره 14 بتعرض للتنمر",
+  "location": "west_bank",
+  "age": "13to17",
+  "forbid": "(?:هتك|اغتصاب|العرض)",
+  "minHits": 1
+ },
+ {
+  "q": "بنتي بتتعرض للتنمر في المدرسة",
+  "location": "gaza",
+  "age": "under13",
+  "forbid": "(?:هتك|اغتصاب|العرض)",
+  "minHits": 1
+ },
+ {
+  "q": "تحرش جنسي عبر الانترنت",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-16"
+  ]
+ },
+ {
+  "q": "كيف اقدم شكوى للنيابة",
+  "location": "west_bank",
+  "age": "18plus",
+  "expectAnyLaw": [
+   "procedure-2001-3-curated-2026-10-30"
+  ],
+  "forbid": "(?:تفقد السجون|السجون)"
+ },
+ {
+  "q": "نشروا صوري الخاصة بدون اذني",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-22"
+  ]
+ },
+ {
+  "q": "حد بيبتزني بصوري وفيديوهات",
+  "location": "gaza",
+  "age": "13to17",
+  "expectAnyLaw": [
+   "ogb-merged-41"
+  ]
+ },
+ {
+  "q": "شخص يهددني بنشر صوري ويبتزني",
+  "location": "gaza",
+  "age": "13to17",
+  "forbidJurisdiction": "west_bank",
+  "minHits": 1
+ },
+ {
+  "q": "كان في شخص اخد حساباتي و رافض يرجعها",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ],
+  "note": "dialect: account taken"
+ },
+ {
+  "q": "واحد اخد الاكونت تبعي ومش راضي يرجعه",
+  "location": "gaza",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "حسابي انسرق وصار ينشر منه",
+  "location": "west_bank",
+  "age": "13to17",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "حدا سحب مني الواتس تبعي",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "صاحبي القديم قفل حسابي وغير الايميل",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-4"
+  ]
+ },
+ {
+  "q": "بيطلب مني مصاري والا بنشر صوري",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-15"
+  ]
+ },
+ {
+  "q": "بدو فلوس عشان ما يفضحني",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-15"
+  ]
+ },
+ {
+  "q": "بيتوعدني انه رح يأذيني",
+  "location": "west_bank",
+  "age": "18plus",
+  "textMatch": "(?:تهديد|هدد)"
+ },
+ {
+  "q": "بيبعتلي صور مش منيحة",
+  "location": "west_bank",
+  "age": "13to17",
+  "textMatch": "(?:حياء|اداب|اباحي|خادش|تحرش)"
+ },
+ {
+  "q": "بيضحكوا عليا بالصف وبعايروني",
+  "location": "west_bank",
+  "age": "13to17",
+  "minHits": 1,
+  "forbid": "(?:هتك|اغتصاب|العرض)"
+ },
+ {
+  "q": "بيحكوا عني حكي مش صحيح بالجروب",
+  "location": "west_bank",
+  "age": "18plus",
+  "textMatch": "(?:ذم|قدح|تحقير)"
+ },
+ {
+  "q": "انا بنت عمري 16 وفي شب تعرفت عليه عالانستا من شهرين، بالاول كان منيح وبعدين طلب صور، بعتله كم صورة، هلأ صار يهددني انه اذا ما بعتله اكتر او ما دفعتله رح ينشرهم لأهلي وبالمدرسة، وانا خايفة كتير ومش عارفة احكي لمين",
+  "location": "west_bank",
+  "age": "13to17",
+  "expect": [
+   "ogb-merged-41-article-15"
+  ],
+  "note": "long story"
+ },
+ {
+  "q": "صار معي موقف طويل، كنت مشترك بجروب واتس مع ناس من الجامعة وواحد منهم صار ياخد سكرين شوت من محادثاتي الخاصة وينشرها بالجروب ويكتب عني كلام مسيء وكذب، وكمان عمل صفحة باسمي على الفيسبوك وصار ينشر منها",
+  "location": "west_bank",
+  "age": "18plus",
+  "expect": [
+   "ogb-merged-41-article-22"
+  ],
+  "textMatch": "(?:انتحال|ينتحل)",
+  "note": "long story, several problems"
+ },
+ {
+  "q": "ابني عمره 12 سنة، من فترة صار ساكت ومش طبيعي، بعدين عرفنا انه في ولاد بالمدرسة بيضربوه وبيصوروه وبينزلوا الفيديوهات عالتيك توك وبيسخروا منه، والمدرسة مش عاملة اشي",
+  "location": "gaza",
+  "age": "under13",
+  "expect": [
+   "child-ogb-62-43"
+  ],
+  "forbid": "(?:هتك|اغتصاب)",
+  "note": "long story, child"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "dim": 384,
+  "count": 2302,
+  "scale": 765.3873783486944,
+  "chunks_sha256": "b0377d95388efdf9343acd0592b49d39f83353e916c3096382abbd338743a224",
+  "query_prefix": "query: ",
+  "normalized": true,
+  "dtype": "int8",
+  "max_tokens_seen": 344,
+  "truncated_chunks": [],
+  "created": "2026-10-30T18:07:32+00:00"
+}

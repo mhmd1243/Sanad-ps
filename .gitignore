@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.zip
+*.log
+*.tmp
+*.bak
+.data/
+.codex-attachments/
+_archive/

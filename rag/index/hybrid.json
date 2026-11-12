@@ -1,0 +1,44 @@
+{
+ "params": {
+  "dense_weight": 0.1,
+  "dense_min": 0.78,
+  "dense_new_min": 0.82,
+  "dense_top": 40
+ },
+ "result": {
+  "params": {
+   "dense_weight": 0.1,
+   "dense_min": 0.78,
+   "dense_new_min": 0.82,
+   "dense_top": 40
+  },
+  "eval_hits": 14,
+  "eval_total": 16,
+  "scenarios_pass": 14,
+  "scenarios_total": 14,
+  "dense_share": 0.86,
+  "misses": [
+   "eval-05",
+   "eval-18"
+  ]
+ },
+ "lexical": {
+  "eval_hits": 14,
+  "eval_total": 16,
+  "scenarios_pass": 14,
+  "scenarios_total": 14,
+  "dense_share": 0,
+  "misses": [
+   "eval-05",
+   "eval-18"
+  ]
+ },
+ "chunks_sha256": "b0377d95388efdf9343acd0592b49d39f83353e916c3096382abbd338743a224",
+ "model": "intfloat/multilingual-e5-small",
+ "created": "2026-10-30T18:30:53Z",
+ "eval_size": {
+  "eval": 16,
+  "scenarios": 14
+ },
+ "caution": "Tuned on a small set (16 eval questions + 14 scenarios); re-run after adding questions."
+}
