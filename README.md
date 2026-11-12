@@ -13,7 +13,7 @@ npm run dev
 
 افتح `http://127.0.0.1:4181`. البحث والمصادر يعملان دون مفتاح. لتفعيل المساعد، انسخ `.env.example` إلى `.env.local` وضع المفتاح محليًا. لا ترفع `.env.local` إلى Git.
 
-على Windows يمكن استخدام `start-local.bat`. لاختبار ngrok بعد تثبيته، شغّل `start-ngrok.bat` ثم في طرفية ثانية نفّذ `ngrok http 4181`.
+على Windows يمكن استخدام `start-local.bat`. لاختبار ngrok، اربطه بحسابك مرة واحدة باستخدام `ngrok config add-authtoken YOUR_AUTHTOKEN` (ضع قيمة التوكن من لوحة ngrok مكان النص)، ثم شغّل `start-ngrok.bat`. احتفظ بالتوكن على جهازك ولا تشاركه.
 
 ## تجهيز الرفع
 
