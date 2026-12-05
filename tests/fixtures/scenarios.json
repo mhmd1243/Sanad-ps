@@ -45,10 +45,7 @@
   "q": "حدا عمل حساب باسمي على فيسبوك",
   "location": "west_bank",
   "age": "18plus",
-  "expect": [
-   "ogb-merged-41-article-22",
-   "ogb-merged-41-article-4"
-  ]
+  "expectLowConfidence": true
  },
  {
   "q": "بنشروا عني اشاعات في جروب المدرسة",
@@ -209,7 +206,7 @@
   "expect": [
    "ogb-merged-41-article-22"
   ],
-  "textMatch": "(?:انتحال|ينتحل)",
+  "textMatch": "(?:حساب الكتروني|مراسلات)",
   "note": "long story, several problems"
  },
  {

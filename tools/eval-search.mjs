@@ -2,7 +2,7 @@ import {versionIntent,sourceInfoFor} from '../lib/rag/version.mjs';
 // Measures retrieval quality: the evaluation set from the legal package + everyday (dialect) scenarios.
 // Usage: node tools/eval-search.mjs [--json] [--server]   (--server uses the hybrid server retriever)
 import {readFile} from 'node:fs/promises';
-import {buildIndex,search,normalize} from '../public/search.mjs';
+import {buildIndex,search,normalize,lowConfidence} from '../public/search.mjs';
 const root=new URL('../',import.meta.url),args=new Set(process.argv.slice(2));
 const evalSet=JSON.parse(await readFile(new URL('data/source/evaluation_questions.json',root),'utf8'));
 const scenarios=JSON.parse(await readFile(new URL('tests/fixtures/scenarios.json',root),'utf8'));
@@ -14,6 +14,7 @@ export async function evaluate(runFn){
  const out={eval:[],scenarios:[],metadata:[]};
  for(const e of evalSet){if(e.evaluation_type==='source_metadata_clarification'){const info=await sourceInfoFor(versionIntent(e.question));out.metadata.push({id:e.id,pass:info?.needsClarification===true&&!info.law_id});continue;}const exp=e.expected_record_ids||[];if(!exp.length)continue;const ids=(await run1(e.question,{location:'unknown',limit:4})).map(r=>r.id);out.eval.push({id:e.id,hit:exp.some(i=>ids.includes(i)),question:e.question,got:ids});}
  for(const s of scenarios){const rows=await run1(s.q,{location:s.location,age:s.age,limit:4}),ids=rows.map(r=>r.id),fails=[];
+  if(s.expectLowConfidence&&(!lowConfidence(s.q,rows[0]?.score||0)||rows.length))fails.push('expected clarification with no legal citations');
   if(s.expect&&!s.expect.some(i=>ids.slice(0,s.top||4).includes(i)))fails.push('expected '+s.expect.join('|'));
   if(s.expectAnyLaw&&!rows.some(r=>s.expectAnyLaw.includes(r.law_id)))fails.push('expected law '+s.expectAnyLaw.join('|'));
   if(s.textMatch&&!rows.some(r=>new RegExp(s.textMatch).test(normalize(r.text))))fails.push('expected text '+s.textMatch);

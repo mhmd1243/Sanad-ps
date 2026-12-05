@@ -30,7 +30,7 @@ MIN_SPLIT = 450       # never cut before this many characters when looking for a
 OVERLAP = 120
 ALLOWED_HOSTS = {"mjr.ogb.gov.ps", "maqam.najah.edu", "info.wafa.ps"}
 JURISDICTIONS = {"west_bank", "gaza_statutory_text", "palestinian_national_text",
-                 "scope_requires_review", "gaza_reported_unverified"}
+                 "scope_requires_review", "gaza_reported_unverified", "international_instrument"}
 TIERS = {"core", "supporting", "supporting_gaza_reported"}
 HEADER = re.compile(r"^\s*المادة\s*\([^)]*\)\s*\n?")
 

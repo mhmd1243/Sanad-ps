@@ -33,7 +33,7 @@
    "eval-18"
   ]
  },
- "chunks_sha256": "b0377d95388efdf9343acd0592b49d39f83353e916c3096382abbd338743a224",
+ "chunks_sha256": "30e33482c59e6d049a22c7e20208f67ad41ec8f44fe5e0ac233254a7eec2ff18",
  "model": "intfloat/multilingual-e5-small",
  "created": "2026-10-30T18:30:53Z",
  "eval_size": {

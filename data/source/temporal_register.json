@@ -1,36 +1,48 @@
 {
-  "as_of": "2026-10-30",
+  "as_of": "2026-11-12",
   "future": [
     {
       "law": "2026/24 personal data protection",
       "publication_date": "2026-10-27",
       "effective_rule": "Article35:30 days after publication",
       "calculated_date_not_authoritative": "2026-11-26",
-      "current_answers": false
+      "current_answers": false,
+      "official_effective_date": "2026-11-26",
+      "source_url": "https://mjr.ogb.gov.ps/Decrees/Details/34401"
     },
     {
       "law": "2026/22 criminal procedure amendment",
       "publication_date": "2026-10-20",
       "effective_rule": "Article19:90 days after publication",
       "calculated_date_not_authoritative": "2027-01-18",
-      "current_answers": false
+      "current_answers": false,
+      "official_effective_date": "2027-01-18",
+      "source_url": "https://mjr.ogb.gov.ps/Decrees/Details/34399"
     }
   ],
-  "calculation_warning": "Calculated dates need authoritative legal counting confirmation before enforcement; do not auto-enable solely because time elapsed.",
+  "calculation_warning": "Use official_effective_date when present. Calculated dates without official confirmation must not auto-enable a law solely because time elapsed.",
   "repeals": [
     {
       "law": "2006/8 procedure amendment",
       "status": "repealed",
       "repealed_by": "Decree20/2007 article1",
-      "source_url": "https://security-legislation.ps/ar/latest-laws/مرسوم-رقم-20-لسنة-2007م/"
+      "source_url": "https://mjr.ogb.gov.ps/Decrees/ViewText/24116"
     },
     {
       "law": "2022/7 procedure amendment",
       "status": "repealed",
       "repealed_by": "2022/42 article1",
-      "source_url": "https://maqam.najah.edu/legislation/1373/"
+      "source_url": "https://mjr.ogb.gov.ps/Decrees/ViewText/33227"
     }
   ],
   "cyber_repeal": "2018/10 current article74 repeals2017/16",
-  "school_version": "2022art12 conditional;2024ministry renaming full text not acquired"
+  "school_version": "2022art12 conditional;2024ministry renaming full text not acquired",
+  "status_corrections": [
+    {
+      "law": "1996/3 telecommunications",
+      "status": "MJR official details page lists the law as active; 37/2021 article 77 repeals conflicting provisions only, not the entire law",
+      "source_url": "https://mjr.ogb.gov.ps/Decrees/Details/27291",
+      "checked_on": "2026-11-12"
+    }
+  ]
 }

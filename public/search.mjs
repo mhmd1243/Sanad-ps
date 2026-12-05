@@ -8,7 +8,7 @@ export function tokens(s){return normalize(s).split(/[^\p{L}\p{N}]+/u).filter(t=
 // Light stemming: conjunction و/ف, preposition ب/ك/ل before ال, the Levantine present-tense ب (بيهدد → يهدد), and ال.
 function stem(t){let s=t;if(s.length>4&&/^[وف]/.test(s))s=s.slice(1);if(s.length>4&&/^ب[يتن]/.test(s))s=s.slice(1);if(s.length>5&&/^[بكل]ال/.test(s))s=s.slice(1);if(s.length>4&&s.startsWith('ال'))s=s.slice(2);if(s.length>5&&/(?:ات|ين|ون)$/.test(s))s=s.slice(0,-2);return s;}
 // Law IDs that ranking treats specially live here, so a data refresh only needs this table checked.
-export const LAWS=Object.freeze({cyber:'ogb-merged-41',child:'ogb-merged-62',juvenile:'ogb-merged-23',telecom:'ogb-merged-117'});
+export const LAWS=Object.freeze({cyber:'ogb-merged-41',child:'ogb-merged-62',juvenile:'ogb-merged-23',telecom:'ogb-merged-117',telecomLegacy:'maqam-115'});
 // Each concept: how users say it (query), how statutes say it (text), legal words added to the lexical query (expand),
 // and statute wording that must not be returned unless the user asked about it (exclude).
 const sexual=/(?:هتك|اغتصاب|العرض|مواقعه|فحشاء|بغاء|دعاره|منافي(?:ه)? للحياء)/;
@@ -16,8 +16,8 @@ const concepts=[
  {name:'child_reporting',query:/(?=[\s\S]*(?:طفل|طفول|اطفال|قاصر|تلميذ|طالب))(?=[\s\S]*(?:ابلاغ|ابلغ|يبلغ|نبلغ|تبليغ|لازم اخبر|واجب اخبر))[\s\S]+/,text:/(?:ابلاغ|يبلغ)/,requireAll:/(?:طفل|طفول)/,expand:['إبلاغ','مرشد','الطفولة','المربين','وجوباً']},
  {name:'extortion',query:/(?:ابتز|بتز(?!وير)|(?:يهدد|هدد|تهديد)[^.؟?]{0,60}(?:ادفع|يدفع|دفع|فلوس|مصاري|مال|مبلغ|ابعت|ارسل))/,text:/(?:ابتز|بتز(?!وير)|تهديد|هدد|تهدد)/,expand:['ابتزاز','تهديد'],exclude:sexual},
  {name:'threat',query:/(?:تهديد|هدد|يهدد|تهدد)/,text:/(?:تهديد|هدد|تهدد)/,expand:['تهديد'],exclude:sexual},
- {name:'hacking',query:/(?:اختراق|اخترق|هكر|هاكر|تهكير|سرق\S*\s+(?:حساب|كلمه|الباسورد|باسورد|الايميل|ايميل)|كلمه السر|باسورد|دخل\S*\s+(?:على|ع)\s+حساب|سيطر\S*\s+على\s+حساب|دخول غير مشروع|الدخول غير المشروع|استيلاء علي حساب|الاستيلاء علي حساب)/,text:/(?:دخل|الدخول|اخترق|اختراق|النفاذ|نفذ|اعترض|التقاط|كلمه سر|كلمات سر|رموز)/,expand:['الدخول','اختراق','نظام','معلومات','موقع','الكتروني'],requireAll:/(?:الكترون|معلومات|شبكه|حاسوب|نظام)/},
- {name:'impersonation',query:/(?:انتحال|ينتحل|منتحل|هويتي|شخصيتي|حساب\S*\s+(?:باسمي|باسمها|باسمه|مزيف|وهمي|فيك|مزور)|عمل\S*\s+حساب(?!\S*\s+(?:جديد|تاني|ثاني))|فتح\S*\s+حساب(?!\S*\s+(?:جديد|تاني|ثاني))|(?:صفح|اكونت|بروفايل)\S*\s+باسم)/,text:/(?:انتحال|ينتحل|انتحل)/,expand:['انتحال']},
+ {name:'hacking',query:/(?:اختراق|اخترق|هكر|هاكر|تهكير|سرق\S*\s+(?:حساب|كلمه|الباسورد|باسورد|الايميل|ايميل)|كلمه السر|باسورد|دخل\S*\s+(?:على|ع)\s+حساب|سيطر\S*\s+على\s+حساب|دخول غير مشروع|الدخول غير المشروع|استيلاء علي حساب|الاستيلاء علي حساب|رابط\S*[\s\S]{0,25}(?:تسجيل الدخول|دخول)[\s\S]{0,20}(?:مقلد|مزيف)|(?:اشعار|تنبيه)\s*(?:بدخول|دخول)|دخول\s+من\s+جهاز\s+غريب)/,text:/(?:دخل|الدخول|اخترق|اختراق|النفاذ|نفذ|اعترض|التقاط|كلمه سر|كلمات سر|رموز)/,expand:['الدخول','دخل','دون وجه حق','اختراق','نظام','معلومات','موقع','الكتروني'],requireAll:/(?:الكترون|معلومات|شبكه|حاسوب|نظام)/},
+ {name:'impersonation',query:/(?:انتحال|ينتحل|منتحل|هويتي|شخصيتي|حساب\S*\s+(?:باسمي|باسمها|باسمه|مزيف|وهمي|فيك|مزور|بصور|بصورتي|بصوري)|عمل\S*\s+حساب(?!\S*\s+(?:جديد|تاني|ثاني))|فتح\S*\s+حساب(?!\S*\s+(?:جديد|تاني|ثاني))|(?:صفح|اكونت|بروفايل)\S*\s+(?:باسم|بصور|بصورتي|بصوري)|(?:بيستعمل|يستعمل|بيستخدم|يستخدم)\S*[^.؟?]{0,40}(?:صوري|صورتي)[^.؟?]{0,30}(?:حساب|صفح|بروفايل|تيك توك)?)/,text:/(?:انتحال|ينتحل|انتحل|انشا[^.]{0,100}حساب)/,expand:['انتحال']},
  {name:'harassment',query:/(?:تحرش|يتحرش|بيتحرش|رسائل (?:جنسيه|اباحيه|خادشه)|صور (?:اباحيه|عاريه|خادشه))/,text:/(?:تحرش|منافي(?:ه)? للحياء|الاداب العامه|خادش|اباحي|فاضح|جنسي)/,expand:['الاداب','الحياء','اباحي']},
  {name:'defamation',query:/(?:اكاذيب|اشاع|شائع|تشهير|يشهر|بيشهر|فضيح|فضح|سمعت|سمعه|كذب\S*\s+عني|بينشر\S*\s+عني|ينشر\S*\s+عني|نشر\S*\s+عني|يحكي\S*\s+عني|(?:^|\s)(?:سب|سبني|سبه|سبها|سبوني|يسب|بيسب|يسبو|بيسبو)(?=\s|$)|شتم|ذم|قدح)/,text:/(?:ذم|قدح|تحقير|سمعه|شرف|اعتبار|اشاع|اخبار كاذبه|قذف)/,expand:['ذم','قدح','تحقير']},
  {name:'bullying',query:/(?:تنمر|اهان|اساء|شتيم|سبني|سخر|مسخر|تحقير|مضايق|يضايق|بيضايق|يتمسخر)/,text:/(?:اهان|اساء|سخر|قدح|ذم|تحقير|قذف|سمعه|عنف|كرامه|ايذاء)/,expand:['تحقير','اساءه','ذم'],exclude:/(?:هتك|اغتصاب|العرض|مواقعه|فحشاء|بغاء|دعاره|منافي(?:ه)? للحياء|مكان عباده|شعائر|الموتي|الجنازه|دين اي(?:ه)? جماعه|الشعور الديني|شعور ديني|الاديان|المعتقد الديني|ديانه|اهانه العلم|علم بريطانيا|تحقير الموظفين|موظفي الخدمه)/},
@@ -27,12 +27,8 @@ const concepts=[
  {name:'complaint',query:/(?:شكوي|شكوه|اشتكي|اشكي|بلاغ|ابلغ|ابلاغ|تبليغ)/,text:/(?:شكوي|الشكوي|بلاغ|اخبار|ابلاغ|يبلغ|المجني عليه)/,expand:['شكوي','بلاغ','النيابه'],exclude:/(?:السجون|مراكز الاصلاح|الموقوف|النزلاء|نزيل)/}
 ];
 // Dialect, slang and Arabizi → formal legal words: see public/dialect.mjs.
-const PRIORITY=['extortion','hacking','impersonation','fraud','harassment','threat','hate','defamation','child_reporting','complaint','bullying','privacy'];
-// Post-2007 decree-laws (e.g. Cybercrime 10/2018, Telecom 37/2021) apply in Gaza too: confirmed by Gaza and West Bank lawyers
-// per the owner, 30 Oct 2026 (kept here and in docs/MANUAL.md, not in the model prompt). The source CSV still marks them
-// post_2007_decree_gaza_contested; this switch overrides that and is reversible (false = the earlier cautious behaviour:
-// Gaza results interleave Gaza-scope and general law, decrees weigh less when the region is unknown, and Telecom 3/1996 is
-// shown for Gaza). With it on, Telecom 3/1996 is treated as repealed everywhere by Telecom 37/2021 and is not shown.
+const PRIORITY=['extortion','threat','hacking','impersonation','fraud','harassment','hate','defamation','child_reporting','complaint','bullying','privacy'];
+// Include national Palestinian legislation in Gaza searches as legislation, without asserting current local enforcement.
 export const GAZA_DECREES_APPLY=true;
 // Which jurisdiction codes may be shown for each location.
 const OLD_TELECOM=GAZA_DECREES_APPLY?[]:['gaza_reported_unverified'];
@@ -46,21 +42,128 @@ export function scopeAllows(row,location){return SCOPE[safeProfile({location}).l
 export function isMinor(age){return ['under13','13to17'].includes(age);}
 export function buildIndex(data){return expandCorpus(data).filter(r=>!needsTextReview(r)).map(row=>{const words=tokens(row.text).map(stem);return {...row,_text:normalize(row.text),_terms:new Set(words),_size:words.length};});}
 export function analyzeQuery(question){
- const plain=normalize(analyzeFacts(question).positiveText),dialect=dialectTerms(plain),normalized=dialect.length?plain+' '+dialect.join(' '):plain;
- const active=concepts.filter(c=>c.query.test(normalized));
+ const facts=analyzeFacts(question),plain=normalize(facts.positiveText),dialect=dialectTerms(plain),normalized=dialect.length?plain+' '+dialect.join(' '):plain;
+ // Account impersonation alone does not establish a specific offence; ask what was posted or done before citing law.
+ const accountClaim=/(?:حساب\S*\s+(?:باسمي|باسمها|باسمه|مزيف|وهمي|فيك|مزور)|(?:صفح|اكونت|بروفايل)\S*\s+(?:باسمي|باسمها|باسمها|باسم بنتي|باسم ابني|مزيف|وهمي|فيك)|fake account|account\s+(?:in my name|under my name))/i.test(normalized);
+ const directImpersonation=/(?:انتحال|ينتحل|منتحل|هويتي|شخصيتي|بيعمل حاله انا|يعمل حاله انا|b\s*esmi|b\s*esmy)/i.test(normalized);
+ const concreteConduct=/(?:نشر|ينشر|ناشر|صور|محادث|رسائل|مصاري|فلوس|مبلغ|دفع|اشاع|اكاذيب|كذب|تشهير|فضح|اخد الحساب|سرق الحساب)/.test(normalized);
+ const ambiguousImpersonation=(accountClaim||directImpersonation)&&!concreteConduct;
+ const active=concepts.filter(c=>(c.query.test(normalized)||(c.name==='extortion'&&facts.types.includes('extortion')))&&!(c.name==='impersonation'&&ambiguousImpersonation));
  const main=PRIORITY.map(n=>active.find(c=>c.name===n)).find(Boolean);
  return {normalized,plain,dialect,active,main,
   digital:/(?:الكترون|انترنت|اونلاين|حساب|صور|فيديو|واتس|فيس|انستا|تيك|سناب|تلغرام|رسائل|الرقمي|جروب|موبايل|جوال)/.test(normalized),
-  procedure:/(?:شكوي|شكوه|بلاغ|تبليغ|شرطه|محكم|نيابه|تحقيق|اجراء|ادله|اثبات|اشتكي|قضيه)/.test(normalized),
+  procedure:/(?:شكوي|شكوه|بلاغ|تبليغ|شرطه|محكم|نيابه|تحقيق|اجراء|ادله|اثبات|اشتكي|قضيه)/.test(normalized),ambiguousImpersonation,
   child:/(?:طفل|اطفال|ابني|بنتي|ولدي|ابنتي|قاصر|حدث|احداث|تلميذ|طالب|طالبه|مدرس)/.test(normalized),
   sexualAsked:sexual.test(normalized)||/(?:جنس|اغتصاب|تحرش)/.test(normalized)};
 }
 // Statute-side gates shared by the lexical ranker and the server's dense retriever.
-export function passesGates(row,q){
+export function passesGates(row,q,profile={}){
+ if(q.ambiguousImpersonation)return false;
+ // Law 3/1996 is listed active by MJR, but article-by-article conflicts with Law 37/2021 are not audited yet.
+ if(row.law_id===LAWS.telecomLegacy)return false;
  const main=q.main;
  if(main&&!main.text.test(row._text))return false;
  if(main?.requireAll&&!main.requireAll.test(row._text))return false;
  if(main?.exclude&&!q.sexualAsked&&main.exclude.test(row._text))return false;
+ if((row.law_id===LAWS.child||row.law_id===LAWS.juvenile||/(?:child|juvenile|mediator)/.test(row.law_id)||row.id?.startsWith('child-'))&&!isMinor(profile.age)&&!q.child&&!q.active?.some(c=>c.name==='child_reporting'))return false;
+ // A digital account intrusion should not pull in old Penal Code articles about entering land or buildings.
+ if(main?.name==='hacking'&&['ogb-merged-200','ogb-merged-26'].includes(row.law_id))return false;
+ // Keep only the specific regional provisions that address blackmail, exposure threats, or written extortion demands.
+ if(main?.name==='extortion'&&row.law_id==='ogb-merged-200'&&!['204','290','291','303'].includes(row.article))return false;
+ if(main?.name==='extortion'&&row.law_id==='ogb-merged-200'&&row.article==='291'&&!/(?:قضي|اتهام|اتهم|يتهم|موظف رسمي|جهة رسمية)/.test(q.normalized))return false;
+ if(main?.name==='extortion'&&row.law_id==='ogb-merged-26'&&!['73','354','353','414','415'].includes(row.article))return false;
+ if(main?.name==='extortion'&&row.law_id==='ogb-merged-26'&&row.article==='414'&&!/(?:توقيع|سند|صك|محرر)/.test(q.normalized))return false;
+ if(main?.name==='threat'&&row.law_id==='ogb-merged-26'&&!['349','350','352','353','354','358','415'].includes(row.article))return false;
+ if(main?.name==='threat'&&row.law_id==='ogb-merged-26'&&row.article==='415'&&!q.active?.some(c=>c.name==='extortion'))return false;
+ if(main?.name==='threat'&&row.law_id==='ogb-merged-26'&&row.article==='358'&&!/(?:نشر|منشور|صفحه|جروب|رابط|صور مفبركه|ديب فيك)/.test(q.normalized))return false;
+ if(main?.name==='threat'&&row.law_id==='ogb-merged-26'&&['349','350','352'].includes(row.article)&&!/(?:سلاح|قتل|جنايه|إيذاء جسدي)/.test(q.normalized))return false;
+ if(main?.name==='threat'&&row.law_id==='ogb-merged-26'&&row.article==='353'&&!/(?:تهديد كتابي|رساله|محادثه|واتس|تلغرام|انستا)/.test(q.normalized))return false;
+ if(['extortion','hacking','privacy'].includes(main?.name)&&row.tier&&row.tier!=='core'&&!q.procedure){
+  const regionalBlackmail=(row.law_id==='ogb-merged-200'&&['204','290','291'].includes(row.article))||(row.law_id==='ogb-merged-26'&&row.article==='415');
+  if(!regionalBlackmail)return false;
+ }
+ if(q.digital&&row.law_id===LAWS.telecom&&!/(?:مزود|شركة اتصالات|ترخيص|هيئة تنظيم الاتصالات|بيانات المشترك)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='4'&&!q.active?.some(c=>c.name==='hacking'))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='14'&&!q.active?.some(c=>c.name==='fraud')&&!/(?:دفعت|حولت|تم تحويل|إيصال تحويل|خصم من حساب|استلم المبلغ|استولى على مال)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='1'&&!/(?:ما معنى|تعريف|معنى مصطلح|تعريف معالجة البيانات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='17'&&!/(?:اتجار بالبشر|اتجار بالاعضاء|بيع الاعضاء)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='23'&&!/(?:مقامره|قمار|رهان)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='31'&&!/(?:مكالمه هاتفيه|اتصال هاتفي|رساله صوتيه|تسجيل مكالمه|اشاعه مضمون اتصال)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='35'&&!/(?:محطه راديويه|ترددات لاسلكيه|رقم اتصالات غير مرخص)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='21'&&!/(?:حرية التعبير|هل يجوز النشر|حق النشر|انتقاد|رأي علني)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='62'&&!/(?:تعاون دولي|دولة أجنبية|خارج فلسطين|تسليم المجرمين)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='24'&&!/(?:عنصري|تمييز\s+(?:عرقي|ديني)|بسبب\s+(?:اللون|الشكل|الاعاقه|المذهب|الدين)|كراهيه\s+(?:عرقيه|دينيه))/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='18'&&!/(?:غسل الاموال|تمويل الارهاب|عائدات جريمه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='25'&&!/(?:اباده جماعيه|جرائم ضد الانسانيه|جرائم حرب)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='34'&&!/(?:مزود اتصالات|تشغيل شبكه اتصالات|ترخيص اتصالات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id===LAWS.cyber&&row.article==='61'&&!/(?:اختراق جهه حكوميه|بيانات مؤسسه حكوميه|تسريب بيانات الوزاره|شبكه حكوميه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='219'&&!/(?:وفاه|(?:^|\s)(?:مات|قتل|توفي)(?=\s|$)|تسبب في الموت)/.test(q.normalized))return false;
+ if(q.digital&&['threat','extortion'].includes(main?.name)&&row.law_id==='ogb-merged-200'&&!['201','204','290','291','303'].includes(row.article))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='17'&&!/(?:تهديد بالموت|الموت العاجل|اذى بليغ|ضرر جسيم)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='65'&&!/(?:حلف اليمين|يمين|عهد|اقسم تحت التهديد)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='201'&&!/(?:قدح|ذم|تشهير|سمعتي|سمعته|اشاع|كذب|صور مفبركه|ديب فيك)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='204'&&!/(?:قدح|ذم|تشهير|سمعه|اشاع|كذب|صور مفبركه|ديب فيك|صور|فيديو|محادث|ملفات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='204'&&!/(?:طلب|بدون|مقابل|مصاري|فلوس|شيكل|مال|مبلغ|ادفع|تحويل|ابتز)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='290'&&!/(?:مال|مبلغ|مصاري|فلوس|شيكل|ادفع|تحويل|محفظه|ارسل صور|ارسل معلومات|كلمه السر|كلمه المرور)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='291'&&!/(?:قضيه|اتهام|يتهم|اتهم|موظف رسمي|جهة رسمية)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='292'&&!/(?:توقيع|امضاء|سند|صك|محرر|وثيقه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='303'&&!q.active?.some(c=>c.name==='fraud')&&!/(?:احتيال|نصب|حيله|خداع|استولى على المال|بيانات بطاقه|سرقه بيانات الدفع)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='387'&&!/(?:طبيب|محامي|محام|سر مهني|معلومات سريه بحكم المهنه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='179'&&!/(?:ماده اباحيه|صور اباحيه|نشر مواد مخله|مطبوعات مخله بالحياء)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='157'&&!/(?:اعتداء جنسي|تحرش جسدي|فعل منافي للحياء بالقوه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='378'&&!/(?:شهاده حسن اخلاق|شهاده وظيفيه|انتحال شخصيه في شهاده)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='15'&&!/(?:سكر|ثمل|مشروب كحولي)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='373'&&!/(?:ختم|اختام|طابع رسمي|تزوير ختم)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='168'&&!/(?:تحرش|رسائل جنسيه|طلب صور عاريه|صور حميمه|استدراج جنسي)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='380'&&!/(?:اتلاف خط هاتف|قطع اسلاك الهاتف|تخريب شبكه الهاتف اثناء فتنه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='202'&&!/(?:ذم شفهي|سبني شفهيا|اهانني بالكلام|قذفني شفهيا)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='181'&&!/(?:موظف رسمي دخل البيت|مأمور دخل المنزل|تفتيش غير قانوني للمنزل)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='348'&&!/(?:تسلل|اقتحم|دخل بالقوه|كسر الباب)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='33'&&!/(?:كفاله احتياطيه|كفاله بعد الادانه|الخوف من العوده للايذاء)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='225'&&!/(?:وثيقه تحقيق|جلسه سريه|منع نشر المحاكمه|نشر محاكمه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='5'&&!/(?:تعريف المخالفه|معنى بيت السكن|تعريف المحكمه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='62'&&!/(?:اخافه الناس|ترهيب الجمهور|الطمأنينه العامه|الرعب العام)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='368'&&!/(?:مسكوكات زائفه|عمله مزيفه|تزييف العمله)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='389'&&!/(?:المحافظه على الاولاد|ادانه الوالد|محاكمه الوالد)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='267'&&!/(?:استلم المال بالنيابه|استلام المال بالنيابه|احتفظ بمال اودع لديه|مال اؤتمن عليه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='292'&&!/(?:توقيع|امضاء|سند|صك|محرر|وثيقه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='207'&&!/(?:سلامه نيه|حسن نيه|استثناء من المؤاخذه|صحيح وكان النشر)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-41'&&row.article==='37'&&!/(?:موجات راديويه|تردد|تشويش لاسلكي|قطع الموجات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-41'&&row.article==='55'&&!/(?:تحفظ قضائي|ضبطت الشرطه|الاجهزه محل التحفظ|مصادره الجهاز)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-41'&&row.article==='66'&&!/(?:سريه اجراءات التحقيق|افشاء سريه الاجراءات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-41'&&row.article==='73'&&!/(?:اعفاء من العقوبه|ابلاغ السلطات قبل علمها|الابلاغ عن الشركاء|الجاني الذي بادر بالابلاغ)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='maqam-1967'&&!/(?:سياسه المتجر|حقوق المستهلك|حمايه المستهلك|سياسه الاسترجاع|سياسه الضمان|التاجر الالكتروني|التاجر|المستهلك)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='maqam-1784'&&!/(?:توقيع الكتروني|ختم الكتروني|معامله الكترونيه|رساله بيانات صادرة|شهاده مصادقه|مقدم خدمات الثقه|عقد الكتروني)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='maqam-2070'&&!/(?:الهيئة الوطنية للأمن السيبراني|اختصاصات الهيئة|مجلس الأمن السيبراني)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='maqam-11'&&row.article==='110'&&!/(?:حالة الطوارئ|حاله طوارئ)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='122'&&!/(?:رئيس دولة أجنبية|وزير أجنبي|علم دولة أجنبية)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='27 هـ'&&!/(?:عدم دفع الغرامة|استبدال الغرامة|بدل الغرامة)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='27 أ'&&!/(?:عدم دفع المخالفة|غرامة التأخير|زيادة الغرامة)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='400'&&!/(?:سطو|سرقة مسلحة|اقتحام منزل)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='213'&&!/(?:تحقيق قضائي|محاكمة قضائية|انتحل اسم غيره)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='376'&&!/(?:شهادة|مؤهل|مستند رسمي)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-200'&&row.article==='377'&&!/(?:باع|أعار|أعار|أقرض|شهادة|مستند)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='202'&&!/(?:موظف رسمي|موظف حكومي|ضابط|الشرطة|النيابة|جهة رسمية)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='268'&&!/(?:شهادة حسن|مؤهل|توظيف|شهادة.*وظيف)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='266'&&!/(?:مصدقة|شهادة رسمية|بيان رسمي|تقديم.*سلطات)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='200'&&!/(?:إعلان.*مكان عام|مستند.*معلق|تمزيق إعلان)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='199'&&!/(?:حسن نية|مصلحة عامة|النشر صحيح|استثناء من المؤاخذة)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='198'&&!/(?:حسن نية|مصلحة عامة|النشر صحيح|استثناء من المؤاخذة)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id==='ogb-merged-26'&&row.article==='319'&&!/(?:إباحي|اباحي|عاري|مخل بالحياء|فاضح)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&['190','403','437','450'].includes(row.article)&&!/(?:جلسة المحاكمة|مرض يهدد حياته|رد الاعتبار)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='273'&&!/(?:محكمه|حكم قضائي|جلسه المحاكمه|اعتراف|اكراه|دليل غير مشروع|قناعه المحكمه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='440'&&!/(?:رد الاعتبار|اعاده الاعتبار)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='51'&&!/(?:مكتب البرق|مكاتب البريد|رساله بريديه|اعتراض البريد)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='224'&&!/(?:شهاده|شاهد|شهد|ابلغ المجني عليه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&!/(?:قانون الاجراءات الجزائيه|المحاكمه|جلسه المحكمه|دليل غير مشروع|القبض|التوقيف|شكوى رسميه|شهاده المجني عليه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='174'&&!/(?:تنازع الاختصاص|محكمتان مختصتان|عدم اختصاص المحكمه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='237'&&!/(?:علنيه المحاكمه|سريه المحاكمه|جلسه علنيه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='468'&&!/(?:دبلوماسي|السلك الدبلوماسي)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='485'&&!/(?:الغاءات قانون الاجراءات|الغاء القوانين السابقه)/.test(q.normalized))return false;
+ if(q.digital&&row.law_id.includes('procedure')&&row.article==='6'&&!/(?:شكوى من الولي|ولي الامر يتقدم بالشكوى|وصي المجني عليه)/.test(q.normalized))return false;
+ // The locally curated Criminal Procedure consolidation is explicitly marked as awaiting article-by-article source matching.
+ if(q.digital&&row.law_id.includes('procedure')&&row.version_status==='curated_consolidation_secondary_source_official_text_crosscheck_required')return false;
+ if(main?.name==='privacy'&&row.law_id==='ogb-merged-200'&&row.article==='387'&&!/(?:مهن|وظيف|طبيب|محام|سر مهني|معلومات سرية)/.test(q.normalized))return false;
  if(/(?:منذ ولادته|في اسم لا يكون)/.test(row._text)&&!/(?:تسمي|اسم المولود|اسم الطفل)/.test(q.normalized))return false;
  if(main&&['threat','extortion'].includes(main.name)&&!/(?:امن قومي|امن الدوله)/.test(q.normalized)&&/تهديد (?:الامن القومي|امن الدوله)/.test(row._text)&&!/(?:تهديد شخص|شخص اخر|ابتز)/.test(row._text))return false;
  return true;
@@ -70,9 +173,13 @@ export function passesGates(row,q){
 // on its own and the lists are interleaved, so the main concept leads and the others still get a place.
 const LONG_STORY=18;
 export function rank(index,question,options={}){
- const ranked=rankAll(index,question,options),profile=safeProfile(options),location=profile.location;
+ const ranked=rankAll(index,question,options),profile=safeProfile(options),location=profile.location,q=analyzeQuery(validatedText(question)||'');
  let out=location==='unknown'?balanceRegions(ranked,x=>x.row.jurisdiction_code):location==='gaza'&&!GAZA_DECREES_APPLY?interleaveGaza(ranked):ranked;
  if(isMinor(profile.age))out=keepRegionalPenal(out,x=>x.row,analyzeQuery(validatedText(question)||''),2);
+ if(q.digital&&['threat','extortion'].includes(q.main?.name)){
+  const i=out.findIndex(x=>x.row.law_id===LAWS.cyber&&x.row.article==='15');
+  if(i>0){const [primary]=out.splice(i,1);out.unshift(primary);}
+ }
  return out;
 }
 // A child's threat/extortion results are led by the child and cyber laws; the regional penal text (e.g. West Bank art. 415,
@@ -117,7 +224,7 @@ function rankFor(index,query,options,q){
  const idf=t=>Math.log(1+(index.length-(dfs.get(t)||0)+.5)/((dfs.get(t)||0)+.5));
  const childCase=isMinor(profile.age)||q.child;
  return index.filter(r=>scopeAllows(r,profile.location)).map(row=>{
-  if(!passesGates(row,q))return {row,score:0};
+  if(!passesGates(row,q,profile))return {row,score:0};
   const main=q.main;let score=0,hits=0;
   for(const t of direct)if(row._terms.has(t)){score+=idf(t)*2;hits++;}
   for(const t of expanded)if(row._terms.has(t))score+=idf(t)*.8;
@@ -138,6 +245,8 @@ export function lawWeight(row,q,childCase,location){
  if(row.gaza_applicability==='post_2007_decree_gaza_contested')w*=CONTESTED_IN_GAZA[location]??1;
  if(q.digital&&row.law_id===LAWS.cyber)w*=1.45;
  if(['extortion','hacking','impersonation'].includes(q.main?.name)&&row.law_id===LAWS.cyber)w*=1.6;
+ if(q.digital&&q.active?.some(c=>c.name==='threat')&&row.law_id===LAWS.cyber&&row.article==='15')w*=1.7;
+ if(q.digital&&q.active?.some(c=>c.name==='hacking')&&row.law_id===LAWS.cyber&&row.article==='4')w*=3.5;
  if(childCase&&row.law_id===LAWS.child)w*=1.4;
  if(q.child&&row.law_id===LAWS.juvenile)w*=1.2;
  else if(!q.procedure&&(row.law_id.includes('procedure')||row.law_id===LAWS.juvenile))w*=.35;
@@ -162,7 +271,7 @@ const PERSONAL=/(?:ني(?=\s|$)|نا(?=\s|$)|صوري|صوره?ا|فيديوها
 const LAW_QUESTION=/(?:عقوب|يعاقب|قانون|ماده|حكم|هل يجوز|ما هي)/;
 export const imageExtortion=normalized=>/(?:blackmail|threaten|leak my|post my|هدد|تهديد|يهدد|ابتز|بتز(?!وير)|يفضح|فضح|(?:بدو|بده|رح|راح|حي|قال)\s*(?:ي|ب)?نشر|اذا ما|والا\s|(?:ي|بي)طلب|سكستورشن|sextortion)/.test(normalized)&&THREATEN.test(normalized)&&MEDIA.test(normalized)&&!(LAW_QUESTION.test(normalized)&&!PERSONAL.test(normalized));
 export function dangerSignal(question,profile){let q;try{q=analyzeQuery(validatedText(question)||'');}catch{return '';}const safety=normalize(analyzeFacts(question).safetyText);const k=dangerKind(safety);if(k)return k;if(profile&&isMinor(safeProfile(profile).age)&&(q.main?.name==='harassment'||/(?:جنسي|اباحي|عاري|صور خاصه)/.test(q.plain)))return 'grooming';if(imageExtortion(safety))return 'extortion';if(['extortion','threat'].includes(q.main?.name))return q.main.name;if(q.child&&q.main?.name==='harassment')return 'grooming';return '';}
-export function lowConfidence(question,topScore=0){if(dangerSignal(question))return false;let q;try{q=analyzeQuery(validatedText(question)||'');}catch{return true;}return !q.main&&!(topScore>=LOW_CONFIDENCE_SCORE);}
+export function lowConfidence(question,topScore=0){if(dangerSignal(question))return false;let q;try{q=analyzeQuery(validatedText(question)||'');}catch{return true;}return q.ambiguousImpersonation||(!q.main&&!(topScore>=LOW_CONFIDENCE_SCORE));}
 // With low understanding at most one text is shown (labelled «قد لا يخص حالتك»), and none below this score.
 export const WEAK_RESULT_SCORE=8;
 // Off-topic (e.g. a recipe or sports): understanding is low, no legal concept or dialect term matched, and the words have
@@ -174,7 +283,7 @@ export function search(index,question,options={}){
  const limit=Number.isInteger(options.limit)?Math.max(1,Math.min(LIMITS.results,options.limit)):4;
  return rank(index,question,options).slice(0,limit).map(({row,score})=>({...publicRow(row),score}));
 }
-export function contextWarning(location){if(location==='gaza')return GAZA_DECREES_APPLY?'في غزة يُطبَّق قانون العقوبات 74/1936، والقوانين الفلسطينية العامة (ومنها القرارات بقانون مثل الجرائم الإلكترونية 10/2018) تنطبق في المنطقتين.':'النصوص الفلسطينية العامة لا تؤكد وحدها تطبيقها الفعلي في غزة، وبعض القرارات بقانون بعد 2007 يُذكر أنها لا تُطبَّق هناك. تحقّق من جهة محلية مختصة قبل الاعتماد على حكم أو إجراء.';if(location==='other')return 'التغطية الحالية لا تشمل النظام القانوني الخاص بالقدس أو الأماكن الأخرى بالكامل. هذه النتائج نصوص فلسطينية عامة للاطلاع، وليست تحديدًا للقانون المطبق على واقعتك.';if(safeProfile({location}).location==='unknown')return 'المكان غير محدد؛ قد تظهر نصوص تخص الضفة أو غزة. لا تخلط بين النطاقين، وحدّد المكان قبل الاعتماد على نتيجة.';return '';}
+export function contextWarning(location){if(location==='gaza')return 'ملاحظة: هذه النصوص قوانين صادرة عن السلطة الفلسطينية؛ لا تثبت قاعدة التشريعات وحدها طريقة تنفيذها محليًا في غزة. راجع جهة محلية مختصة قبل الاعتماد على إجراء.';if(location==='other')return 'التغطية الحالية لا تشمل النظام القانوني الخاص بالقدس أو الأماكن الأخرى بالكامل. هذه النتائج نصوص فلسطينية عامة للاطلاع، وليست تحديدًا للقانون المطبق على واقعتك.';if(safeProfile({location}).location==='unknown')return 'المكان غير محدد؛ قد تظهر نصوص تخص الضفة أو غزة. لا تخلط بين النطاقين، وحدّد المكان قبل الاعتماد على نتيجة.';return '';}
 export function safetySteps(value){const profile=safeProfile(value),out=[];
  if(profile.risk==='yes'||profile.risk==='unsure')out.push('إذا كان الخطر قريبًا، انتقل إلى مكان آمن فيه أشخاص، ولا تنتظر نتيجة البحث. اطلب مساعدة شخص موثوق، أو اتصل بالشرطة 100 أو الإسعاف 101 إن استطعت ذلك بأمان.');
  if(isMinor(profile.age))out.push('لأنك دون 18 عامًا، اطلب مساعدة شخص بالغ آمن. إذا كان مصدر الخطر من الأسرة، اختر شخصًا موثوقًا خارجها. يمكنك أيضًا الاتصال مجانًا بخط حماية الطفل 121.');

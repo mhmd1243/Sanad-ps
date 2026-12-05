@@ -144,7 +144,8 @@ async function performSearch(){if(busy||!profile)return;let q;try{q=validatedTex
  if($('#messages .previous-exchange')&&!dangerSignal(q,ctx)&&ctx.risk!=='yes'){const details=node('details',undefined,'conversation-sources');details.append(node('summary','تذكير بخطوات الأمان'),safety);answer.append(details);}else answer.append(safety);const loading=node('p','جارٍ البحث في النصوص ذات الصلة…','loading-label');answer.append(loading);
  await assistantReady;if(ticket!==run)return;
  if(assistant){try{const res=await askServer(q,ctx);if(ticket!==run)return;loading.remove();if(res.conversation?.newCase){conversation=[];caseContext=q;clearPreviousCase(answer);}const lowS=res.confidence==='low';if(lowS||dangerSignal(q,ctx))answer.append(helpLine());if(lowS&&!res.sourceInfo)answer.append(node('p',FUSHA_HINT,'low-confidence'));
-   if(res.answer){answer.append(renderAnswer(res.answer));conversation=boundedHistory([...conversation,{role:'user',content:q},{role:'assistant',content:res.answer}]);}
+ if(res.warning)answer.append(node('p',res.warning,'scope-notice'));
+ if(res.answer){answer.append(renderAnswer(res.answer));conversation=boundedHistory([...conversation,{role:'user',content:q},{role:'assistant',content:res.answer}]);}
    else {conversation=boundedHistory([...conversation,{role:'user',content:q}]);answer.append(node('p',serverIssue(res.llm?.status),'search-mode-note'));if(!$('#question').value.trim())$('#question').value=q;}
    if(res.sources?.length&&dangerSignal(q)!=='self_harm'&&!offTopic(q,res.confidence==='low'?0:99)){answer.append(node('h3',lowS?'قد لا يخص حالتك':res.answer?'المصادر القانونية':'نصوص قانونية ذات صلة'));const grid=node('div',undefined,'source-grid');appendResults(grid,res.sources.slice(0,lowS?1:6),3);answer.append(grid);}
    else if(!res.answer)answer.append(node('p','لم نعثر على نتائج مطابقة لهذا البحث.','empty-results'),node('p','لم أجد نصوصًا كافية بهذا الوصف. يمكنك تجربة كلمة محددة مثل «تهديد» أو «خصوصية».'));

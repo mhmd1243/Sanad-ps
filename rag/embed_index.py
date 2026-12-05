@@ -15,7 +15,6 @@ import datetime
 import hashlib
 import json
 from pathlib import Path
-
 import numpy as np
 
 MODEL = "intfloat/multilingual-e5-small"

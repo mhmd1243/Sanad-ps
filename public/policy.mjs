@@ -2,7 +2,7 @@ export const LIMITS=Object.freeze({question:1600,library:200,terms:32,results:12
 const LOCATIONS=new Set(['gaza','west_bank','other','unknown']);
 const AGES=new Set(['under13','13to17','18plus','unknown']);
 export const SOURCE_HOSTS=Object.freeze(['mjr.ogb.gov.ps','maqam.najah.edu','info.wafa.ps']);
-export const JURISDICTIONS=Object.freeze(['west_bank','gaza_statutory_text','palestinian_national_text','scope_requires_review','gaza_reported_unverified']);
+export const JURISDICTIONS=Object.freeze(['west_bank','gaza_statutory_text','palestinian_national_text','scope_requires_review','gaza_reported_unverified','international_instrument']);
 export const TIERS=Object.freeze(['core','supporting','supporting_gaza_reported']);
 export function validatedText(value,max=LIMITS.question){
  if(typeof value!=='string')throw new TypeError('يجب أن يكون السؤال نصًا.');

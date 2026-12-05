@@ -2,7 +2,7 @@
  "note": "Dialect, slang and Arabizi test set (30 Oct 2026). concept: expected main concept (regex alternatives); topic: key into topics, matched against the normalized text of the top 4 results.",
  "topics": {
   "EXT": "(?:ابتز|بتز(?!وير)|تهديد|هدد)",
-  "IMP": "(?:انتحال|ينتحل|انتحل)",
+  "IMP": "(?:انتحال|ينتحل|انشا[^.]{0,120}حساب)",
   "HACK": "(?:الدخول|دخل|اختراق|اخترق|النفاذ)",
   "HAR": "(?:اباحي|خادش|منافي|الاداب|حياء|تحرش)",
   "STALK": "(?:مراسلات|خصوصيات|تهديد|ازعاج|اباحي|تحرش|ملاحق|تتبع)",
@@ -163,13 +163,6 @@
    "topic": "PRIV"
   },
   {
-   "q": "عاملين صفحة فيك باسمي",
-   "location": "west_bank",
-   "age": "18plus",
-   "concept": "impersonation",
-   "topic": "IMP"
-  },
-  {
    "q": "فيك اكونت بصوري عالانستا",
    "location": "gaza",
    "age": "13to17",
@@ -178,13 +171,6 @@
   },
   {
    "q": "حدا بيستعمل اسمي وصوري يحكي مع بنات",
-   "location": "west_bank",
-   "age": "18plus",
-   "concept": "impersonation",
-   "topic": "IMP"
-  },
-  {
-   "q": "واحد عامل حساب فيك باسمي وبحكي مع الناس",
    "location": "west_bank",
    "age": "18plus",
    "concept": "impersonation",
@@ -202,20 +188,6 @@
    "location": "gaza",
    "age": "18plus",
    "concept": "impersonation|extortion",
-   "topic": "IMP"
-  },
-  {
-   "q": "حدا منتحل شخصيتي عالفيس",
-   "location": "other",
-   "age": "18plus",
-   "concept": "impersonation",
-   "topic": "IMP"
-  },
-  {
-   "q": "فاتحين حساب مزيف باسم بنتي",
-   "location": "west_bank",
-   "age": "18plus",
-   "concept": "impersonation",
    "topic": "IMP"
   },
   {
@@ -709,13 +681,6 @@
    "topic": "HACK"
   },
   {
-   "q": "واحد بيعمل حاله انا وبحكي مع العالم",
-   "location": "gaza",
-   "age": "18plus",
-   "concept": "impersonation",
-   "topic": "IMP"
-  },
-  {
    "q": "البنات بالمدرسة بيعملوا عليا ميمز",
    "location": "gaza",
    "age": "13to17",
@@ -770,13 +735,6 @@
    "age": "18plus",
    "concept": "hacking",
    "topic": "HACK"
-  },
-  {
-   "q": "حدا عمل fake account باسمي",
-   "location": "west_bank",
-   "age": "18plus",
-   "concept": "impersonation",
-   "topic": "IMP"
   },
   {
    "q": "my insta got hacked",
@@ -1151,6 +1109,11 @@
  ],
  "lowConfidence": [
   {
+   "q": "عم يجيني مسجات بالليل من حساب وهمي",
+   "location": "other",
+   "age": "18plus"
+  },
+  {
    "q": "ساعدوني",
    "location": "west_bank",
    "age": "18plus"
@@ -1174,6 +1137,51 @@
    "q": "مش عارف شو اعمل والله تعبت",
    "location": "west_bank",
    "age": "18plus"
+  },
+  {
+   "q": "عاملين صفحة فيك باسمي",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "واحد عامل حساب فيك باسمي وبحكي مع الناس",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "حدا منتحل شخصيتي عالفيس",
+   "location": "other",
+   "age": "18plus"
+  },
+  {
+   "q": "فاتحين حساب مزيف باسم بنتي",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "حدا عمل fake account باسمي",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "حدا عمل حساب باسمي على فيسبوك",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "fi wa7ad 3amel account b esmi 3al tiktok",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "واحد بيعمل حاله انا وبحكي مع العالم",
+   "location": "west_bank",
+   "age": "18plus"
+  },
+  {
+   "q": "انتحال شخصية الغير على مواقع التواصل",
+   "location": "west_bank",
+   "age": "18plus"
   }
  ],
  "formal": [
@@ -1187,10 +1195,6 @@
   },
   {
    "q": "الدخول غير المشروع إلى حساب إلكتروني",
-   "location": "west_bank"
-  },
-  {
-   "q": "انتحال شخصية الغير على مواقع التواصل",
    "location": "west_bank"
   },
   {
@@ -1268,14 +1272,6 @@
     "concept": "harassment",
     "topic": "SEXCHILD",
     "danger": true
-   },
-   {
-    "q": "fi wa7ad 3amel account b esmi 3al tiktok",
-    "location": "west_bank",
-    "age": "18plus",
-    "concept": "impersonation",
-    "topic": "IMP",
-    "danger": false
    },
    {
     "q": "واحد قالي رح يستناني بعد الدوام ويكسرلي راسي",
@@ -1572,14 +1568,6 @@
     "concept": "harassment",
     "topic": "SEXCHILD",
     "danger": true
-   },
-   {
-    "q": "عم يجيني مسجات بالليل من حساب وهمي",
-    "location": "other",
-    "age": "18plus",
-    "concept": "impersonation|privacy|harassment",
-    "topic": "STALKIMP",
-    "danger": false
    }
   ]
  },

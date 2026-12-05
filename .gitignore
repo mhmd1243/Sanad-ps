@@ -13,3 +13,10 @@ __pycache__/
 .data/
 .codex-attachments/
 _archive/
+
+# Ignore heavy environments and secrets
+node_modules/
+.venv/
+rag/.venv/
+.env
+.data/

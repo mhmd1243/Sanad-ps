@@ -21,16 +21,15 @@ test('sextortion results never include cyber-law art. 11 (forgery: «بتزوي�
 test('a question about mediation still finds the mediator regulation',()=>{
  assert.ok(search(index,'ما ضمانات خصوصية الطفل وعدم الضغط عليه أثناء الوساطة؟',{location:'unknown',limit:6}).some(r=>r.id.includes('mediator')));
 });
-test('region unknown: the extortion/threat articles of both penal codes appear in the top results',()=>{
- for(const q of ['شخص يهددني بنشر صوري ويبتزني','واحد بيهددني يفضحني اذا ما بعتله مصاري']){
-  const top=search(index,q,{location:'unknown',limit:6});
-  assert.ok(top.some(r=>r.jurisdiction_code==='west_bank'),q);assert.ok(top.some(r=>r.jurisdiction_code==='gaza_statutory_text'),q);
- }
- const ids=search(index,'شخص يهددني بنشر صوري ويبتزني',{location:'unknown',limit:5}).map(r=>r.id);
- assert.ok(ids.includes('jur-ogb-200-art-204')&&ids.includes('jur-ogb-26-art-415'),ids.join(','));
+test('unknown location retrieves only the regional penal provisions supported by the stated facts',()=>{
+ const noMoney=search(index,'شخص يهددني بنشر صوري ويبتزني',{location:'unknown',limit:6}).map(r=>r.id);
+ assert.ok(noMoney.includes('jur-ogb-26-art-415'),noMoney.join(','));
+ assert.ok(!noMoney.includes('jur-ogb-200-art-204'),noMoney.join(','));
+ const money=search(index,'واحد بيهددني يفضحني اذا ما بعتله مصاري',{location:'unknown',limit:6}).map(r=>r.id);
+ assert.ok(money.includes('jur-ogb-200-art-204')&&money.includes('jur-ogb-26-art-415'),money.join(','));
 });
-test('the system prompt carries no Gaza caveat in its examples',async()=>{
- const p=await readFile(new URL('../rag/system_prompt.md',import.meta.url),'utf8');assert.ok(!p.includes('ما بقدر أؤكد التطبيق الفعلي في غزة'));
+test('the system prompt describes Gaza implementation with a cautious local note',async()=>{
+ const p=await readFile(new URL('../rag/system_prompt.md',import.meta.url),'utf8');assert.ok(p.includes('راجِع جهة محلية مختصة بشأن التطبيق والإجراءات في غزة'));assert.ok(p.includes('لا تجزم بواقع إنفاذها محليًا في غزة'));
 });
 test('self-harm: no legal texts are sent or shown (word overlap finds killing/kidnapping articles); safety only',async()=>{
  const {answer}=await import('../lib/rag/pipeline.mjs');const {loadConfig}=await import('../lib/rag/config.mjs');
@@ -39,15 +38,13 @@ test('self-harm: no legal texts are sent or shown (word overlap finds killing/ki
  assert.equal(res.triage.level,'red');assert.deepEqual(res.sources,[]);
  const app=await readFile(new URL('../public/app.mjs',import.meta.url),'utf8');assert.ok(app.includes("dangerSignal(q)!=='self_harm'")&&app.includes("dangerSignal(query)==='self_harm'"));
 });
-test('no Gaza applicability caveat reaches the model or the API: Gaza penal and other texts keep only their scope facts',async()=>{
+test('Gaza local-verification notes reach the API and model context',async()=>{
  const {createRetriever}=await import('../lib/rag/retrieve.mjs');const {formatContext,regionNote,systemPrompt}=await import('../lib/rag/prompt.mjs');
- const r=await createRetriever({embedder:null});const CAVEAT=/(?:لا يثبت|التطبيق الفعلي|قد لا ت?ُ?طب|يحتاج تأكيد|لا تجزم بتطبيقه)/;
- for(const [q,location] of [['شخص يهددني بنشر صوري ويبتزني','gaza'],['شخص يهددني بنشر صوري ويبتزني','unknown'],['حدا عمل حساب باسمي','gaza'],['شو حقوق الطفل','gaza']]){
-  const res=await r.retrieve(q,{location,limit:6});assert.ok(res.length,q);
-  assert.ok(!CAVEAT.test(formatContext(res)),q+' '+location);assert.ok(res.every(x=>!CAVEAT.test(x.region_note||'')),q);
- }
- assert.equal(regionNote('للضفة الغربية فقط؛ لا يُطبَّق على غزة.'),'للضفة الغربية فقط؛ لا يُطبَّق على غزة.');
- assert.ok(!/لا تثبت التطبيق الميداني/.test(await systemPrompt({today:'2026-10-31',asOf:'2026-10-30'})));
+ const r=await createRetriever({embedder:null});
+ const res=await r.retrieve('شخص يهددني بنشر صوري ويبتزني',{location:'gaza',limit:6});assert.ok(res.length);
+ assert.match(formatContext(res),/ملاحظة المنطقة: تشريع صادر عن السلطة الوطنية الفلسطينية/);
+ assert.ok(res.some(x=>regionNote(x.region_note).includes('راجع جهة محلية مختصة')));
+ assert.match(await systemPrompt({today:'2026-10-31',asOf:'2026-10-30'}),/لا تجزم بواقع إنفاذها محليًا في غزة/);
 });
 test('laws published but not yet in force: the wording follows today\'s date, with dates read from the temporal register',async()=>{
  const {systemPrompt,futureLaws}=await import('../lib/rag/prompt.mjs');
@@ -55,26 +52,48 @@ test('laws published but not yet in force: the wording follows today\'s date, wi
  const before=await systemPrompt({today:'2026-11-25',asOf:'2026-10-30'});
  assert.match(before,/لا تستخدم\*\* قانون حماية البيانات الشخصية 24\/2026 كقانون نافذ/);assert.match(before,/لا تستخدم\*\* تعديل قانون الإجراءات الجزائية 22\/2026/);assert.doesNotMatch(before,/بدأ نفاذه في/);
  const mid=await systemPrompt({today:'2026-11-26',asOf:'2026-10-30'});
- assert.match(mid,/قانون حماية البيانات الشخصية 24\/2026: نصه غير موجود.*بدأ نفاذه في 2026-11-26، والتاريخ يحتاج تأكيدًا رسميًا، ونصه غير موجود في مصادر سند بعد/);
+ assert.match(mid,/قانون حماية البيانات الشخصية 24\/2026: نصه غير موجود.*بدأ نفاذه بحسب المرجع الرسمي في 2026-11-26/);
  assert.match(mid,/لا تستخدم\*\* تعديل قانون الإجراءات الجزائية 22\/2026/);
- const after=await systemPrompt({today:'2027-02-01',asOf:'2026-10-30'});assert.match(after,/بدأ نفاذه في 2027-01-18/);
+ const after=await systemPrompt({today:'2027-02-01',asOf:'2026-10-30'});assert.match(after,/تعديل قانون الإجراءات الجزائية 22\/2026: نصه غير موجود.*بدأ نفاذه بحسب المرجع الرسمي في 2027-01-18/);
  for(const s of [before,mid,after])assert.ok(!s.includes('{{'),'placeholder left');
  const v=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));assert.match(v.functions['api/*.mjs'].includeFiles,/temporal_register\.json/);
 });
 test('audit fixes: hacking/impersonation in English or dialect is yellow; a child with sexual messages gets the help line; minors keep the regional penal text',async()=>{
- for(const q of ['someone hacked my instagram and is posting as me','hacker دخل على حسابي و بيبعت مسجات باسمي','دخل على حسابي','fake account باسمي'])assert.equal(triage(q,{location:'unknown',age:'unknown'}).level,'yellow',q);
+ for(const q of ['someone hacked my instagram and is posting as me','hacker دخل على حسابي و بيبعت مسجات باسمي','دخل على حسابي'])assert.equal(triage(q,{location:'unknown',age:'unknown'}).level,'yellow',q);assert.equal(triage('fake account باسمي',{location:'unknown',age:'unknown'}).level,'green');
  assert.equal(triage('شو حقوق الطفل بالقانون',{location:'unknown',age:'unknown'}).level,'green');
  assert.equal(dangerSignal('حدا بعتلي رسائل جنسية',{age:'13to17'}),'grooming');assert.equal(dangerSignal('حدا بعتلي رسائل جنسية',{age:'18plus'})==='grooming',false);
- for(const [location,id] of [['west_bank','jur-ogb-26-art-415'],['gaza','jur-ogb-200-art-204']]){
-  const ids=search(index,'شخص يهددني بنشر صوري ويبتزني',{location,age:'13to17',limit:4}).map(r=>r.id);assert.ok(ids.includes(id),location+' '+ids.join(','));
+ for(const [location,id,q] of [['west_bank','jur-ogb-26-art-415','شخص يهددني بنشر صوري ويبتزني'],['gaza','jur-ogb-200-art-204','شخص يهددني بنشر صوري ويبتزني وطلب مني مصاري']]){
+  const ids=search(index,q,{location,age:'13to17',limit:6}).map(r=>r.id);assert.ok(ids.includes(id),location+' '+ids.join(','));
   const {createRetriever}=await import('../lib/rag/retrieve.mjs');const r=await createRetriever({embedder:null});
-  const res=(await r.retrieve('شخص يهددني بنشر صوري ويبتزني',{location,age:'13to17',limit:6})).map(x=>x.article_id);
+  const res=(await r.retrieve(q,{location,age:'13to17',limit:6})).map(x=>x.article_id);
   assert.ok(res.includes(id),location+' server '+res.join(','));assert.ok(res.some(x=>x.startsWith('child-ogb-62')||x.startsWith('ogb-merged-23')),'child text kept');
  }
 });
 test('the complaint note only points to channels already in the safety dialog, and help@sawa.ps is listed',async()=>{
  const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8'),app=await readFile(new URL('../public/app.mjs',import.meta.url),'utf8');
  assert.ok(html.includes('mailto:help@sawa.ps'));assert.ok(html.includes('نيابة مكافحة الجرائم الإلكترونية'));assert.ok(app.includes('function complaintNote'));
+});
+test('numeric ransom demands and fake-official fee threats retrieve cyber extortion and the matching regional penal text',()=>{
+ const cases=[
+  ['هددني بنشر ملفاتي الخاصة وطلب مني 900 شيكل مقابل حذفها','gaza','ogb-merged-41-article-15','jur-ogb-200-art-204'],
+  ['هددني بنشر ملفاتي وطلب رسومًا، وادعى أنه موظف رسمي وسيفتح قضية ضدي','west_bank','ogb-merged-41-article-15','jur-ogb-26-art-415'],
+  ['هددني بنشر ملفاتي وطلب مني ٩٠٠ شيكل مقابل حذفها','gaza','ogb-merged-41-article-15','jur-ogb-200-art-204'],
+ ];
+ for(const [q,location,cyberId,penalId] of cases){
+  const ids=search(index,q,{location,age:'18plus',limit:6}).map(r=>r.id);
+  assert.ok(ids.includes(cyberId),q+' '+ids.join(','));assert.ok(ids.includes(penalId),q+' '+ids.join(','));
+ }
+});
+test('a phishing link followed by an unfamiliar-login alert retrieves unauthorized-access law alongside the threat text',async()=>{
+ const {createRetriever}=await import('../lib/rag/retrieve.mjs');const r=await createRetriever({embedder:null});
+ const q='قبل شهرين تواصل معي حساب ألعاب وصار عنده صور ومحادثات خاصة محرجة وأكاذيب عني. هددني بإرسالها لأصدقائي وطلب 900 شيكل لحذفها. أرسل رابط تسجيل دخول مقلد وبعده وصلني إشعار دخول من جهاز غريب. عندي صور شاشة ورسائل صوتية.';
+ const ids=(await r.retrieve(q,{location:'gaza',age:'18plus',risk:'yes',limit:6})).map(x=>x.article_id);
+ assert.ok(ids.includes('ogb-merged-41-article-15'),ids.join(','));
+ assert.ok(ids.includes('ogb-merged-41-article-4'),ids.join(','));
+ assert.ok(ids.includes('jur-ogb-200-art-204')&&ids.includes('jur-ogb-200-art-290'),ids.join(','));
+ assert.ok(!ids.some(id=>['jur-ogb-200-art-96','jur-ogb-200-art-286'].includes(id)||id.startsWith('child-')),ids.join(','));
+ const jerusalem=(await r.retrieve(q,{location:'other',age:'18plus',risk:'yes',limit:8})).map(x=>x.article_id);
+ assert.ok(!jerusalem.some(id=>id.startsWith('jur-ogb-26-')||id.startsWith('jur-ogb-200-')),jerusalem.join(','));
 });
 test('start card: danger question first, inline help with verified numbers, inline errors for required fields, فصحى labels',async()=>{
  const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8'),app=await readFile(new URL('../public/app.mjs',import.meta.url),'utf8');

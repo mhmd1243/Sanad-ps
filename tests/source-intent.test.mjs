@@ -24,8 +24,9 @@ test('version metadata needs an identified law and respects context without over
  assert.equal(versionIntent('هل هذه نسخة دمج حكومية؟','أسأل عن قانون الإجراءات الجزائية').needsClarification,false);
  assert.equal(versionIntent('هل نسخة قانون الطفل حكومية؟','قانون الإجراءات الجزائية').needsClarification,true);
  assert.equal(versionIntent('شخص اخترق حسابي'),null);
+ assert.equal(versionIntent('عندي نسخ من الصور المعدلة وروابط المنشورات، كيف أحفظ الأدلة؟'),null);
  const info=await sourceInfoFor(versionIntent('هل قانون الإجراءات الجزائية نسخة دمج رسمية؟'));
- assert.equal(info.version_basis,'editorial_consolidation');assert.match(info.source_url,/maqam/);assert.match(info.note,/ليس دمجًا حكوميًا/);
+ assert.equal(info.version_basis,'editorial_consolidation');assert.match(info.source_url,/mjr\.ogb\.gov\.ps/);assert.match(info.note,/ليس دمجًا حكوميًا/);
 });
 test('metadata questions skip irrelevant article retrieval and model rewriting',async()=>{
  let captured;const out=await answer({question:'هل نسخة قانون الإجراءات الجزائية دمج حكومي؟',profile},{config:cfg,retriever:{mode:'lexical',retrieve:async()=>{throw Error('Must not retrieve arbitrary articles');}},rewriter:async()=>{throw Error('No extra rewrite needed');},llm:{complete:async req=>{captured=req;return {text:'هذه نسخة دمج تحريري موثق.',truncated:false};}}});
