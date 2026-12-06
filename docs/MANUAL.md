@@ -371,7 +371,8 @@ LLM_MODEL=<اسم النموذج>
 | `LLM_MAX_TOKENS` | 6000 | حد طول الرد (256 إلى 16000) |
 | `LLM_TIMEOUT_MS` | 40000 | مهلة النموذج (5 إلى 55 ثانية) |
 | `HF_TOKEN` | فارغ | يفعّل متجه السؤال للبحث الدلالي |
-| `EMBEDDINGS_PROVIDER` | `hf` إن وُجد التوكن | `hf` أو `tei` (خادم خاص) أو `none` |
+| `EMBEDDINGS_PROVIDER` | `hf` إن وُجد التوكن | `hf` أو `tei` (خادم خاص) أو `local` (داخل دالة Vercel، بلا توكن) أو `none` |
+| `DENSE_WEIGHT` | 0.1 | وزن الدمج الدلالي (0 يعطّله)، مع `DENSE_MIN` و`DENSE_NEW_MIN` و`DENSE_TOP` |
 | `EMBEDDINGS_URL` | عنوان HF لنموذج E5 | غيّره عند استخدام خادم خاص |
 | `EMBEDDINGS_TIMEOUT_MS` | 4000 | بعده يكمل البحث النصي وحده |
 | `RATE_LIMIT_PER_IP` | 12 | طلبات لكل IP في النافذة |
@@ -383,6 +384,8 @@ LLM_MODEL=<اسم النموذج>
 | `SANAD_TUNNEL` | فارغ | `1` مثل `npm run dev:ngrok` (محلي فقط) |
 | `ALLOWED_HOSTS` | فارغ | نطاقات إضافية يقبلها الخادم المحلي، مثل `*.trycloudflare.com` |
 | `PORT` | 4173 | منفذ الخادم المحلي |
+
+**البحث الدلالي داخل Vercel بلا جهاز ولا توكن:** اضبط `EMBEDDINGS_PROVIDER=local`. تُنزّل الدالة `Xenova/multilingual-e5-small` المكمّم (`onnx/model_quantized.onnx`، 112.8 ميغابايت) إلى `/tmp` عند أول طلب على كل نسخة باردة ثم تعيد استخدامه، فتُحسب متجهة السؤال داخل الدالة نفسها. لا حاجة إلى `HF_TOKEN` ولا إلى `rag/embed_server.py`. الطلب الأول على النسخة الباردة أبطأ (تنزيل النموذج)، وما بعده مللي ثوانٍ. غيّر وزن الدمج من اللوحة عبر `DENSE_WEIGHT` دون تعديل الكود.
 
 ---
 

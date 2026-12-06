@@ -87,11 +87,12 @@
       ]
     }
   ],
-  "installCommand": "npm ci --omit=dev",
+  "installCommand": "ONNXRUNTIME_NODE_INSTALL=skip npm ci --omit=dev",
   "functions": {
     "api/*.mjs": {
       "maxDuration": 60,
-      "includeFiles": "{rag/index/**,rag/system_prompt.md,rag/services.jsonl,data/source/temporal_register.json}"
+      "includeFiles": "{rag/index/**,rag/system_prompt.md,rag/services.jsonl,data/source/temporal_register.json}",
+      "excludeFiles": "{node_modules/onnxruntime-node/bin/napi-v6/darwin/**,node_modules/onnxruntime-node/bin/napi-v6/win32/**,node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_cuda.so,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_tensorrt.so,node_modules/@img/sharp-libvips-linuxmusl-x64/**,node_modules/@img/sharp-linuxmusl-x64/**}"
     }
   }
 }

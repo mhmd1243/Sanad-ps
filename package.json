@@ -17,7 +17,8 @@
     "check": "npm run test && npm run audit:security && npm run build"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.3.0"
+    "@anthropic-ai/sdk": "1.3.0",
+    "@huggingface/transformers": "4.3.2"
   },
   "engines": {"node": ">=22"}
 }
